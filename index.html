@@ -6,24 +6,24 @@
   <title>The International Comedy Club Dublin — 23 Wicklow Street</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,600;0,700;1,400&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="divi-custom-css.css" />
   <style>
-    body { margin: 0; background: #09090b; }
+    body { margin: 0; background: #0a0a0c; }
     .icc-page-view { display: none; }
     .icc-page-view.is-active { display: block; }
   </style>
 </head>
 <body class="icc-site">
 
-  <!-- TRANSPARENT OVERLAID NAVIGATION (Single row on desktop, crisp circle burger on mobile) -->
+  <!-- HEADER NAVIGATION -->
   <header class="icc-nav" id="icc-nav">
     <div class="icc-nav__inner">
       <a class="icc-nav__logo" href="#home" onclick="switchPage('home'); return false;">
         <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/InternationalComedyClub-NEW.png" alt="The International Comedy Club" />
-        <div class="icc-nav__wordmark">
-          <strong>The International</strong>
-          <span>Comedy Club • Dublin</span>
+        <div class="icc-nav__brand">
+          The International
+          <small>23 Wicklow St, Dublin 2</small>
         </div>
       </a>
 
@@ -36,10 +36,10 @@
         <li><button data-nav="findus" onclick="switchPage('findus')">Find Us</button></li>
       </ul>
 
-      <div class="icc-nav__actions">
-        <a class="icc-nav__cta" href="#tickets" onclick="switchPage('tickets'); return false;">Book Tickets</a>
-        <button class="icc-burger" onclick="toggleDrawer(true)" aria-label="Open menu">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <div class="icc-nav__right">
+        <button class="icc-nav__ticket-btn" onclick="switchPage('tickets')">Book Tickets</button>
+        <button class="icc-icon-circle icc-burger" onclick="toggleDrawer(true)" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="7" x2="21" y2="7"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="17" x2="21" y2="17"></line>
@@ -49,57 +49,55 @@
     </div>
   </header>
 
-  <!-- MOBILE SLIDE-OVER MENU -->
-  <div class="icc-mobile-drawer" id="icc-drawer" aria-hidden="true">
-    <button class="icc-mobile-drawer__close" onclick="toggleDrawer(false)" aria-label="Close menu">×</button>
+  <!-- MOBILE MENU DRAWER -->
+  <div class="icc-drawer" id="icc-drawer" aria-hidden="true">
+    <button class="icc-drawer__close" onclick="toggleDrawer(false)" aria-label="Close">×</button>
     <button onclick="switchPage('home'); toggleDrawer(false);">What’s On</button>
     <button onclick="switchPage('weekend'); toggleDrawer(false);">Thurs – Sat</button>
     <button onclick="switchPage('sunwed'); toggleDrawer(false);">Sunday – Wednesday</button>
     <button onclick="switchPage('underground'); toggleDrawer(false);">Underground (Sat)</button>
     <button onclick="switchPage('vouchers'); toggleDrawer(false);">Gift Vouchers</button>
-    <button onclick="switchPage('findus'); toggleDrawer(false);">Find Us &amp; Contact</button>
-    <button onclick="switchPage('tickets'); toggleDrawer(false);" style="color:#f2c922; border-bottom:none; margin-top:10px;">Book Tickets →</button>
+    <button onclick="switchPage('findus'); toggleDrawer(false);">Find Us</button>
+    <button onclick="switchPage('tickets'); toggleDrawer(false);" style="color:var(--icc-yellow); border-bottom:none; margin-top:10px;">Book Tickets →</button>
   </div>
 
-  <!-- ================= PAGE 1: HOMEPAGE ================= -->
+  <!-- ================= 1. HOMEPAGE ================= -->
   <main id="page-home" class="icc-page-view is-active">
 
+    <!-- FULL-BLEED PHOTO HERO -->
     <section class="icc-hero" id="icc-hero">
       <div class="icc-hero__slide is-active">
         <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-46-scaled.jpg"
-             alt="Stand-up comedian on stage at The International Comedy Club Dublin" />
+             alt="Comedian performing on stage at The International Bar Dublin" />
       </div>
       <div class="icc-hero__slide">
         <img src="https://intercomedydublin.com/wp-content/uploads/2022/12/DUBLIN-COMEDY-IMPROV-1.jpg"
-             alt="Laughing audience upstairs at The International Bar Dublin" />
+             alt="Audience laughing upstairs at The International Comedy Club" />
       </div>
       <div class="icc-hero__slide">
         <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-03-scaled.jpg"
-             alt="Packed room looking at the Comedy at the International stage" />
+             alt="Comedy at the International stage banner" />
       </div>
 
       <div class="icc-hero__vignette"></div>
 
-      <div class="icc-hero__content">
-        <div class="icc-hero__copy">
-          <p class="icc-hero__loc">23 Wicklow Street, Dublin 2</p>
-          <h1 class="icc-hero__title">The Home of<br>Irish Comedy</h1>
-          <p class="icc-hero__lead">
-            Live stand-up and improv upstairs and downstairs at The International Bar, six nights a week.
-          </p>
-          <div>
-            <a class="icc-hero__btn" href="#tickets" onclick="switchPage('tickets'); return false;">Tickets from €10 →</a>
-            <button class="icc-hero__btn-ghost" onclick="switchPage('sunwed')">Sunday – Wednesday</button>
-          </div>
+      <div class="icc-hero__inner">
+        <p class="icc-hero__kicker">The International Bar, Dublin 2</p>
+        <h1 class="icc-hero__title">The Home of Irish Comedy.</h1>
+        <p class="icc-hero__lead">
+          Live stand-up and improv six nights a week upstairs and downstairs on Wicklow Street.
+        </p>
+        <div class="icc-hero__cta-bar">
+          <button class="icc-btn-offset" onclick="switchPage('tickets')">Book Tickets</button>
+          <button class="icc-btn-line-light" onclick="switchPage('sunwed')">Sunday – Wednesday Shows</button>
         </div>
 
-        <div class="icc-hero__right">
-          <div class="icc-rating-box">
-            <div class="icc-rating-box__stars">★★★★★</div>
-            <p class="icc-rating-box__text">“An absolute institution”</p>
-            <span class="icc-rating-box__sub">Lovin Dublin • Est. 1988</span>
+        <div class="icc-hero__foot">
+          <div class="icc-hero__proof">
+            <span class="icc-hero__stars">★★★★★</span>
+            <span>Ireland’s original stand-up room since 1988</span>
           </div>
-          <div class="icc-hero__dots" aria-label="Hero slide controls">
+          <div class="icc-hero__dots" aria-label="Slide navigation">
             <button class="icc-hero__dot is-active" onclick="iccSetSlide(0)" aria-label="Slide 1"></button>
             <button class="icc-hero__dot" onclick="iccSetSlide(1)" aria-label="Slide 2"></button>
             <button class="icc-hero__dot" onclick="iccSetSlide(2)" aria-label="Slide 3"></button>
@@ -108,732 +106,665 @@
       </div>
     </section>
 
-    <div class="icc-press-bar">
-      <div class="icc-press-bar__inner">
-        <span class="icc-press-quote"><strong>“Whether you know who is on the bill or not, a walk up the stairs will inevitably mean laughter.”</strong> <em>Lovin Dublin</em></span>
-        <span class="icc-press-quote"><strong>“Absolutely amazing… hilariously funny”</strong> <em>Hot Press</em></span>
-      </div>
-    </div>
-
-    <section class="icc-shows-section" id="shows">
-      <img class="icc-shows-section__bg"
-           src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-01-scaled.jpg"
-           alt="" aria-hidden="true" />
-
-      <div class="icc-wrap--narrow">
-        <div class="icc-section-head">
-          <h2>Upcoming <span>Shows</span></h2>
-          <p>Upstairs &amp; Basement • The International Bar, 23 Wicklow Street</p>
+    <!-- CRISP WHITE TICKET CARDS ON SUBTLE DARK BRICK (Comedy Carnival Style) -->
+    <section class="icc-brick-band icc-shows-band" id="shows">
+      <div class="icc-wrap">
+        <div class="icc-shows-top">
+          <h2>Upcoming shows<br>in Dublin.</h2>
+          <div class="icc-tab-strip" role="tablist">
+            <button class="icc-tab-btn is-active" data-filter="all">All Nights</button>
+            <button class="icc-tab-btn" data-filter="weekend">Thurs – Sat</button>
+            <button class="icc-tab-btn" data-filter="midweek">Sun – Wed</button>
+            <button class="icc-tab-btn" data-filter="basement">Underground</button>
+          </div>
         </div>
 
-        <div class="icc-day-filters" role="tablist">
-          <button class="icc-filter-btn is-active" data-filter="all">All Nights</button>
-          <button class="icc-filter-btn" data-filter="weekend">Thurs – Sat</button>
-          <button class="icc-filter-btn" data-filter="midweek">Sun – Wed</button>
-          <button class="icc-filter-btn" data-filter="basement">Underground</button>
-        </div>
+        <div class="icc-ticket-grid">
 
-        <div class="icc-soho-grid">
-          <article class="icc-soho-card" data-group="weekend">
-            <div class="icc-soho-card__head">
-              <span class="icc-soho-card__day">Every Thursday</span>
-              <span class="icc-soho-card__tag">Upstairs • €13</span>
+          <!-- THURSDAY -->
+          <article class="icc-ticket-card" data-group="weekend">
+            <div class="icc-ticket-card__media">
+              <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-46-scaled.jpg" alt="Thursday Night Stand-Up" />
+              <span class="icc-ticket-card__ribbon">Upstairs Room</span>
             </div>
-            <div class="icc-soho-card__photo">
-              <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-46-scaled.jpg" alt="Thursday Night Comedy" />
-              <h3 class="icc-soho-card__banner-title">Thursday Night Comedy</h3>
-            </div>
-            <div class="icc-soho-card__body">
-              <h4 class="icc-soho-card__name">The International Comedy Club</h4>
-              <div class="icc-soho-card__meta">
-                <span class="icc-soho-card__time">20:30 (Doors 20:00)</span>
-                <span>Upstairs • Hosted by Simon O’Keeffe</span>
+            <div class="icc-ticket-card__body">
+              <h3 class="icc-ticket-card__title">Thursday Night Comedy</h3>
+              <p class="icc-ticket-card__desc">
+                The flagship International Comedy Club stand-up showcase hosted by resident MC Simon O’Keeffe with top Irish and international circuit acts.
+              </p>
+              <div class="icc-ticket-card__meta">
+                <span><small>Showtime</small>8:30pm (Doors 8pm)</span>
+                <span><small>Room</small>Upstairs</span>
+                <span><small>Tickets</small>€13</span>
               </div>
-              <div class="icc-soho-card__btns">
-                <button class="icc-btn-ticket" onclick="switchPage('weekend', 'weekend-tickets')">Get Tickets</button>
-                <button class="icc-btn-info" onclick="switchPage('weekend')">Info</button>
+              <div class="icc-ticket-card__actions">
+                <a class="icc-btn-navy" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Buy Tickets</a>
+                <button class="icc-btn-line" onclick="switchPage('weekend')">More Info</button>
               </div>
             </div>
           </article>
 
-          <article class="icc-soho-card" data-group="weekend">
-            <div class="icc-soho-card__head">
-              <span class="icc-soho-card__day">Fridays &amp; Saturdays</span>
-              <span class="icc-soho-card__tag">2 Shows • €17</span>
+          <!-- FRIDAY & SATURDAY -->
+          <article class="icc-ticket-card" data-group="weekend">
+            <div class="icc-ticket-card__media">
+              <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-03-scaled.jpg" alt="Friday & Saturday Headline Shows" />
+              <span class="icc-ticket-card__stamp">2 Shows Nightly</span>
+              <span class="icc-ticket-card__ribbon">Upstairs Room</span>
             </div>
-            <div class="icc-soho-card__photo">
-              <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-03-scaled.jpg" alt="Weekend Headline Shows" />
-              <h3 class="icc-soho-card__banner-title">Weekend Headline Shows</h3>
-            </div>
-            <div class="icc-soho-card__body">
-              <h4 class="icc-soho-card__name">Fri &amp; Sat 7:30PM &amp; 9:30PM Shows</h4>
-              <div class="icc-soho-card__meta">
-                <span class="icc-soho-card__time">19:30 &amp; 21:30</span>
-                <span>Doors 30 mins before • Upstairs</span>
+            <div class="icc-ticket-card__body">
+              <h3 class="icc-ticket-card__title">Friday &amp; Saturday Headline Shows</h3>
+              <p class="icc-ticket-card__desc">
+                Early and late weekend stand-up bills featuring Ireland’s best headliners. Friday and Saturday regularly sell out in advance.
+              </p>
+              <div class="icc-ticket-card__meta">
+                <span><small>Showtimes</small>7:30pm &amp; 9:30pm</span>
+                <span><small>Doors</small>30 mins prior</span>
+                <span><small>Tickets</small>€17</span>
               </div>
-              <div class="icc-soho-card__btns">
-                <button class="icc-btn-ticket" onclick="switchPage('weekend', 'weekend-tickets')">Get Tickets</button>
-                <button class="icc-btn-info" onclick="switchPage('weekend')">Info</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="icc-soho-card" data-group="midweek">
-            <div class="icc-soho-card__head">
-              <span class="icc-soho-card__day">Every Sunday</span>
-              <span class="icc-soho-card__tag">€10 Online / €12</span>
-            </div>
-            <div class="icc-soho-card__photo">
-              <img src="https://intercomedydublin.com/wp-content/uploads/2022/12/DUBLIN-COMEDY-IMPROV-4.jpg" alt="Sunday Night Improv" />
-              <h3 class="icc-soho-card__banner-title">Sunday Night Improv</h3>
-            </div>
-            <div class="icc-soho-card__body">
-              <h4 class="icc-soho-card__name">The Dublin Comedy Improv</h4>
-              <div class="icc-soho-card__meta">
-                <span class="icc-soho-card__time">20:00 (Doors 19:30)</span>
-                <span>Upstairs • Ireland’s longest-running troupe</span>
-              </div>
-              <div class="icc-soho-card__btns">
-                <a class="icc-btn-ticket" href="https://intercomedydublin.com/eventbrite-event/dublin-comedy-improv-sundays-at-the-international-2/" target="_blank" rel="noopener">Get Tickets</a>
-                <button class="icc-btn-info" onclick="switchPage('sunwed', 'sunday')">Info</button>
+              <div class="icc-ticket-card__actions">
+                <a class="icc-btn-navy" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Buy Tickets</a>
+                <button class="icc-btn-line" onclick="switchPage('weekend')">More Info</button>
               </div>
             </div>
           </article>
 
-          <article class="icc-soho-card" data-group="midweek">
-            <div class="icc-soho-card__head">
-              <span class="icc-soho-card__day">Every Wednesday</span>
-              <span class="icc-soho-card__tag">Est. 1988 • €15</span>
+          <!-- SUNDAY: IMPROV -->
+          <article class="icc-ticket-card" data-group="midweek">
+            <div class="icc-ticket-card__media">
+              <img src="https://intercomedydublin.com/wp-content/uploads/2022/12/DUBLIN-COMEDY-IMPROV-4.jpg" alt="The Dublin Comedy Improv" />
+              <span class="icc-ticket-card__ribbon icc-ticket-card__ribbon--navy">Sunday Night</span>
             </div>
-            <div class="icc-soho-card__photo">
-              <img src="https://intercomedydublin.com/wp-content/uploads/2022/12/DUBLIN-COMEDY-IMPROV-1.jpg" alt="The Comedy Cellar" />
-              <h3 class="icc-soho-card__banner-title">The Comedy Cellar</h3>
-            </div>
-            <div class="icc-soho-card__body">
-              <h4 class="icc-soho-card__name">Ireland’s Oldest Comedy Club</h4>
-              <div class="icc-soho-card__meta">
-                <span class="icc-soho-card__time">20:00 (Doors 19:30)</span>
-                <span>Upstairs • Duane Doogan &amp; Fiona Frawley</span>
+            <div class="icc-ticket-card__body">
+              <h3 class="icc-ticket-card__title">The Dublin Comedy Improv</h3>
+              <p class="icc-ticket-card__desc">
+                Ireland’s longest-running improv troupe and second-longest in Europe. Every scene is made up on the spot from audience suggestions.
+              </p>
+              <div class="icc-ticket-card__meta">
+                <span><small>Showtime</small>8:00pm (Doors 7:30)</span>
+                <span><small>Room</small>Upstairs</span>
+                <span><small>Tickets</small>€10 / €12 Door</span>
               </div>
-              <div class="icc-soho-card__btns">
-                <a class="icc-btn-ticket" href="https://www.eventbrite.ie/d/ireland--dublin/the-international-bar/" target="_blank" rel="noopener">Get Tickets</a>
-                <button class="icc-btn-info" onclick="switchPage('sunwed', 'wednesday')">Info</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="icc-soho-card" data-group="midweek">
-            <div class="icc-soho-card__head">
-              <span class="icc-soho-card__day">Every Monday</span>
-              <span class="icc-soho-card__tag icc-soho-card__tag--free">Free Entry</span>
-            </div>
-            <div class="icc-soho-card__photo">
-              <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-01-scaled.jpg" alt="Cheeky Monkey Open Mic" />
-              <h3 class="icc-soho-card__banner-title">Cheeky Monkey Open Mic</h3>
-            </div>
-            <div class="icc-soho-card__body">
-              <h4 class="icc-soho-card__name">Monday Night New Material</h4>
-              <div class="icc-soho-card__meta">
-                <span class="icc-soho-card__time">19:00 (Doors 18:30)</span>
-                <span>Downstairs Basement • Free Admission</span>
-              </div>
-              <div class="icc-soho-card__btns">
-                <button class="icc-btn-ticket" onclick="switchPage('sunwed', 'monday')">Show Info</button>
-                <a class="icc-btn-info" href="mailto:cheekymonkeycomedyclub@gmail.com">Email</a>
+              <div class="icc-ticket-card__actions">
+                <a class="icc-btn-navy" href="https://intercomedydublin.com/eventbrite-event/dublin-comedy-improv-sundays-at-the-international-2/" target="_blank" rel="noopener">Buy Tickets</a>
+                <button class="icc-btn-line" onclick="switchPage('sunwed','sunday')">More Info</button>
               </div>
             </div>
           </article>
 
-          <article class="icc-soho-card" data-group="basement">
-            <div class="icc-soho-card__head">
-              <span class="icc-soho-card__day">Saturdays (Basement)</span>
-              <span class="icc-soho-card__tag">€10 Tickets</span>
+          <!-- WEDNESDAY: COMEDY CELLAR -->
+          <article class="icc-ticket-card" data-group="midweek">
+            <div class="icc-ticket-card__media">
+              <img src="https://intercomedydublin.com/wp-content/uploads/2022/12/DUBLIN-COMEDY-IMPROV-1.jpg" alt="The Comedy Cellar Wednesday Night" />
+              <span class="icc-ticket-card__stamp">Est. 1988</span>
+              <span class="icc-ticket-card__ribbon icc-ticket-card__ribbon--navy">Wednesday Night</span>
             </div>
-            <div class="icc-soho-card__photo">
-              <img src="https://intercomedydublin.com/wp-content/uploads/2024/11/UndergroundWebsitePics-17.jpg" alt="Underground Comedy Club" />
-              <h3 class="icc-soho-card__banner-title">Underground Comedy Club</h3>
-            </div>
-            <div class="icc-soho-card__body">
-              <h4 class="icc-soho-card__name">Saturdays &amp; Selected Fridays Downstairs</h4>
-              <div class="icc-soho-card__meta">
-                <span class="icc-soho-card__time">20:30 (Doors 20:00)</span>
-                <span>Hosted by Jason Brennan &amp; Patrick Conlon</span>
+            <div class="icc-ticket-card__body">
+              <h3 class="icc-ticket-card__title">The Comedy Cellar</h3>
+              <p class="icc-ticket-card__desc">
+                Ireland’s oldest stand-up club, founded in 1988 by Ardal O’Hanlon, Barry Murphy and Kevin Gildea. Hosted by Duane Doogan and Fiona Frawley.
+              </p>
+              <div class="icc-ticket-card__meta">
+                <span><small>Showtime</small>8:00pm (Doors 7:30)</span>
+                <span><small>Room</small>Upstairs</span>
+                <span><small>Tickets</small>€15</span>
               </div>
-              <div class="icc-soho-card__btns">
-                <a class="icc-btn-ticket" href="https://www.eventbrite.ie/e/underground-comedy-club-tickets-1095195442049" target="_blank" rel="noopener">Get Tickets</a>
-                <button class="icc-btn-info" onclick="switchPage('underground')">Info</button>
+              <div class="icc-ticket-card__actions">
+                <a class="icc-btn-navy" href="https://www.eventbrite.ie/d/ireland--dublin/the-international-bar/" target="_blank" rel="noopener">Buy Tickets</a>
+                <button class="icc-btn-line" onclick="switchPage('sunwed','wednesday')">More Info</button>
               </div>
             </div>
           </article>
+
+          <!-- MONDAY: CHEEKY MONKEY -->
+          <article class="icc-ticket-card" data-group="midweek">
+            <div class="icc-ticket-card__media">
+              <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-01-scaled.jpg" alt="Cheeky Monkey Monday Open Mic" />
+              <span class="icc-ticket-card__ribbon icc-ticket-card__ribbon--green">Free Entry</span>
+            </div>
+            <div class="icc-ticket-card__body">
+              <h3 class="icc-ticket-card__title">Cheeky Monkey Open Mic</h3>
+              <p class="icc-ticket-card__desc">
+                New material and up-and-coming stand-ups downstairs in the basement every Monday night, with surprise drop-ins from seasoned circuit pros.
+              </p>
+              <div class="icc-ticket-card__meta">
+                <span><small>Showtime</small>7:00pm (Doors 6:30)</span>
+                <span><small>Room</small>Basement</span>
+                <span><small>Admission</small>Free</span>
+              </div>
+              <div class="icc-ticket-card__actions">
+                <button class="icc-btn-navy" onclick="switchPage('sunwed','monday')">Show Info</button>
+                <a class="icc-btn-line" href="mailto:cheekymonkeycomedyclub@gmail.com">Email Club</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- SATURDAY BASEMENT: UNDERGROUND -->
+          <article class="icc-ticket-card" data-group="basement">
+            <div class="icc-ticket-card__media">
+              <img src="https://intercomedydublin.com/wp-content/uploads/2024/11/UndergroundWebsitePics-17.jpg" alt="The Underground Comedy Club" />
+              <span class="icc-ticket-card__ribbon">Basement Room</span>
+            </div>
+            <div class="icc-ticket-card__body">
+              <h3 class="icc-ticket-card__title">The Underground Comedy Club</h3>
+              <p class="icc-ticket-card__desc">
+                Dublin’s best-value Saturday night comedy ticket, downstairs in the intimate basement. Hosted by Jason Brennan and Patrick Conlon.
+              </p>
+              <div class="icc-ticket-card__meta">
+                <span><small>Showtime</small>8:30pm (Doors 8pm)</span>
+                <span><small>Nights</small>Sat &amp; Selected Fri</span>
+                <span><small>Tickets</small>€10</span>
+              </div>
+              <div class="icc-ticket-card__actions">
+                <a class="icc-btn-navy" href="https://www.eventbrite.ie/e/underground-comedy-club-tickets-1095195442049" target="_blank" rel="noopener">Buy Tickets</a>
+                <button class="icc-btn-line" onclick="switchPage('underground')">More Info</button>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <section class="icc-posters-section">
+    <!-- WARM CREAM PAPER BAND: UNCROPPED 1:1 GIG POSTERS -->
+    <section class="icc-paper-band icc-posters-band">
       <div class="icc-wrap">
-        <div class="icc-posters-head">
-          <h2>Upcoming Weekend Lineups</h2>
-          <a href="#weekend" onclick="switchPage('weekend'); return false;">Full Calendar &amp; Tickets →</a>
+        <div class="icc-band-head">
+          <h2>Upcoming weekend lineups.</h2>
+          <button class="icc-band-link" onclick="switchPage('weekend')">Full Weekend Schedule →</button>
         </div>
         <div class="icc-posters-grid">
-          <a class="icc-poster-card" href="#weekend" onclick="switchPage('weekend','weekend-tickets'); return false;">
+          <a class="icc-poster-item" href="#weekend" onclick="switchPage('weekend','weekend-tickets'); return false;">
             <img src="https://intercomedydublin.com/wp-content/uploads/2026/12/InternationalThurs_Socials_Dec3.jpg" alt="Thursday Lineup Poster" />
           </a>
-          <a class="icc-poster-card" href="#weekend" onclick="switchPage('weekend','weekend-tickets'); return false;">
+          <a class="icc-poster-item" href="#weekend" onclick="switchPage('weekend','weekend-tickets'); return false;">
             <img src="https://intercomedydublin.com/wp-content/uploads/2026/12/InternationalFriSat_Socials_Dec45.jpg" alt="Friday & Saturday Lineup Poster" />
           </a>
-          <a class="icc-poster-card" href="#weekend" onclick="switchPage('weekend','weekend-tickets'); return false;">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2026/11/dec-10-11-12.jpg" alt="Dec 10-12 Lineup Poster" />
+          <a class="icc-poster-item" href="#weekend" onclick="switchPage('weekend','weekend-tickets'); return false;">
+            <img src="https://intercomedydublin.com/wp-content/uploads/2026/11/dec-10-11-12.jpg" alt="December 10-12 Lineup Poster" />
           </a>
-          <a class="icc-poster-card" href="#weekend" onclick="switchPage('weekend','weekend-tickets'); return false;">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2026/11/dec-17-18-19.jpg" alt="Dec 17-19 Lineup Poster" />
+          <a class="icc-poster-item" href="#weekend" onclick="switchPage('weekend','weekend-tickets'); return false;">
+            <img src="https://intercomedydublin.com/wp-content/uploads/2026/11/dec-17-18-19.jpg" alt="December 17-19 Lineup Poster" />
           </a>
         </div>
       </div>
     </section>
 
-    <section class="icc-editorial">
+    <!-- TILTED B&W EDITORIAL PRINT + CLUB STORY + FRAMED PULL QUOTE -->
+    <section class="icc-brick-band icc-editorial-band">
       <div class="icc-wrap">
-        <div class="icc-split">
-          <div class="icc-split__copy">
-            <h2>Ireland’s Oldest &amp; Most Iconic Comedy Room</h2>
+        <div class="icc-print-split">
+          <div class="icc-tilted-photo">
+            <img src="https://intercomedydublin.com/wp-content/uploads/2024/11/UndergroundWebsitePics-17.jpg"
+                 alt="Live stand-up performer on stage at The International Bar" />
+          </div>
+
+          <div class="icc-editorial-copy">
+            <h2>Ireland’s oldest stand-up room.</h2>
             <p>
-              Tucked upstairs in the Victorian splendour of The International Bar on Wicklow Street, this room has launched nearly every major name in Irish stand-up since 1988.
+              Upstairs in the Victorian pub of The International Bar on Wicklow Street, comedy has been running since 1988. Almost every major Irish stand-up has cut their teeth on this tiny stage.
             </p>
             <p>
-              Shows are strictly 18+, seating is unreserved, and stag or hen parties are not permitted—so every crowd is here purely for the laughs.
+              Shows are strictly 18+, seating is unreserved, and stag or hen parties are not permitted. Grab a pint downstairs and head up thirty minutes before showtime.
             </p>
 
-            <ul class="icc-times-list">
-              <li><strong>Thursdays</strong><span>Upstairs • Doors 8:00pm, Show 8:30pm <b>€13</b></span></li>
-              <li><strong>Fridays &amp; Saturdays</strong><span>Upstairs • 7:30pm &amp; 9:30pm <b>€17</b></span></li>
-              <li><strong>Sundays (Improv)</strong><span>Upstairs • Doors 7:30pm, Show 8:00pm <b>€12</b></span></li>
-              <li><strong>Mondays (Open Mic)</strong><span>Downstairs • Doors 6:30pm, Show 7:00pm <b>FREE</b></span></li>
-              <li><strong>Wednesdays (Comedy Cellar)</strong><span>Upstairs • Doors 7:30pm, Show 8:00pm <b>€15</b></span></li>
-              <li><strong>Saturdays (Underground)</strong><span>Basement • Doors 8:00pm, Show 8:30pm <b>€10</b></span></li>
+            <ul class="icc-ledger">
+              <li><strong>Thursday</strong><span>Upstairs, Doors 8:00pm, Show 8:30pm <b>€13</b></span></li>
+              <li><strong>Friday &amp; Saturday</strong><span>Upstairs, 7:30pm &amp; 9:30pm <b>€17</b></span></li>
+              <li><strong>Sunday (Improv)</strong><span>Upstairs, Doors 7:30pm, Show 8:00pm <b>€12</b></span></li>
+              <li><strong>Monday (Open Mic)</strong><span>Basement, Doors 6:30pm, Show 7:00pm <b>FREE</b></span></li>
+              <li><strong>Wednesday (Comedy Cellar)</strong><span>Upstairs, Doors 7:30pm, Show 8:00pm <b>€15</b></span></li>
+              <li><strong>Saturday (Underground)</strong><span>Basement, Doors 8:00pm, Show 8:30pm <b>€10</b></span></li>
             </ul>
 
-            <button class="icc-btn-ticket" onclick="switchPage('findus')">Find Us on Wicklow Street</button>
-          </div>
-
-          <div class="icc-split__media" style="aspect-ratio: 4 / 5;">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2025/08/Simon-OKeeffe--e1755176975935.jpeg"
-                 alt="Resident MC Simon O'Keeffe" style="object-position: center top;" />
+            <button class="icc-btn-offset" onclick="switchPage('findus')">Venue &amp; Directions</button>
           </div>
         </div>
 
-        <div class="icc-photo-strip">
-          <div class="icc-photo-strip__cell">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2022/12/DUBLIN-COMEDY-IMPROV-1.jpg" alt="Audience laughing inside The International Bar" />
-          </div>
-          <div class="icc-photo-strip__cell">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2024/11/UndergroundWebsitePics-17.jpg" alt="Stand-up comedian in the basement" />
-          </div>
-          <div class="icc-photo-strip__cell">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-03-scaled.jpg" alt="Comedy at the International stage banner" />
-          </div>
+        <!-- FRAMED PULL QUOTE (Comedy Carnival style) -->
+        <div class="icc-quote-frame">
+          <span class="icc-quote-frame__mark">“</span>
+          <blockquote>
+            Whether you know who is on the bill or not, a walk up the stairs at The International will inevitably mean laughter.
+          </blockquote>
+          <cite>Lovin Dublin</cite>
         </div>
       </div>
     </section>
 
-    <section class="icc-voucher-strip">
-      <div class="icc-wrap icc-voucher-strip__inner">
-        <div class="icc-voucher-strip__img">
-          <img src="https://intercomedydublin.com/wp-content/uploads/2022/12/Gift-Voucher-940-%C3%97-400px.jpg" alt="International Comedy Club Gift Voucher" />
-        </div>
-        <div>
-          <h3>Give a Night of Live Comedy</h3>
-          <p>Instant email gift vouchers from €35 to €150, valid for 5 years across all Thursday, Friday, and Saturday shows.</p>
-        </div>
-        <button class="icc-btn-ticket" onclick="switchPage('vouchers')">Buy Gift Vouchers</button>
-      </div>
-    </section>
-  </main>
-
-  <!-- ================= PAGE 2: THURS – SAT FLAGSHIP ================= -->
-  <main id="page-weekend" class="icc-page-view">
-    <section class="icc-subhero">
-      <img class="icc-subhero__img"
-           src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-46-scaled.jpg"
-           alt="Stand-up comedian on stage at The International Comedy Club" />
-      <div class="icc-subhero__vignette"></div>
-      <div class="icc-subhero__inner">
-        <p class="icc-hero__loc">Upstairs • The International Bar • 23 Wicklow Street</p>
-        <h1>Thursday, Friday &amp; Saturday</h1>
-        <p>
-          Our flagship weekend stand-up showcase featuring Ireland’s top headliners, TV circuit regulars, and special international guests—hosted by resident MC Simon O’Keeffe.
-        </p>
-        <div class="icc-anchor-tabs">
-          <a href="#weekend-tickets" style="background:var(--icc-yellow); color:#09090b; border-color:var(--icc-yellow);">Book Weekend Tickets ↓</a>
-          <a href="#weekend-lineups">This Month’s Lineups</a>
-          <a href="#about-mc">Meet Resident MC</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="icc-rules-bar">
-      <div class="icc-rules-bar__inner">
-        <span><strong>18+ Only</strong> • Valid ID required</span>
-        <span><strong>Unreserved Seating</strong> • Doors open 30 mins prior</span>
-        <span><strong>Upstairs Showroom</strong> • 23 Wicklow Street</span>
-        <span><strong>No Stag or Hen Parties</strong> • Or large fancy-dress groups</span>
-      </div>
-    </div>
-
-    <section class="icc-editorial" id="weekend-tickets">
-      <div class="icc-wrap">
-        <div class="icc-posters-head">
-          <h2>Upcoming Weekend Dates</h2>
-          <a href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">All Dates on Eventbrite →</a>
-        </div>
-
-        <div class="icc-date-list">
-          <div class="icc-date-row">
-            <div class="icc-date-row__cal"><span class="icc-date-row__day">Thursday</span><span class="icc-date-row__date">Dec 3</span></div>
-            <div class="icc-date-row__info">
-              <h4>Thursday Night Stand-Up Showcase</h4>
-              <p>Doors 8:00pm • Show 8:30pm • Upstairs at The International Bar</p>
-            </div>
-            <div class="icc-date-row__price">€13</div>
-            <a class="icc-btn-ticket" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Book Tickets</a>
-          </div>
-
-          <div class="icc-date-row">
-            <div class="icc-date-row__cal"><span class="icc-date-row__day">Friday</span><span class="icc-date-row__date">Dec 4</span></div>
-            <div class="icc-date-row__info">
-              <h4>Friday Headline Shows — Early &amp; Late <span class="icc-status-pill">Selling Fast</span></h4>
-              <p>Early Show 7:30pm (Doors 7pm) • Late Show 9:30pm (Doors 9pm)</p>
-            </div>
-            <div class="icc-date-row__price">€17</div>
-            <a class="icc-btn-ticket" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Book Tickets</a>
-          </div>
-
-          <div class="icc-date-row">
-            <div class="icc-date-row__cal"><span class="icc-date-row__day">Saturday</span><span class="icc-date-row__date">Dec 5</span></div>
-            <div class="icc-date-row__info">
-              <h4>Saturday Headline Shows — Early &amp; Late <span class="icc-status-pill">2 Shows</span></h4>
-              <p>Early Show 7:30pm (Doors 7pm) • Late Show 9:30pm (Doors 9pm)</p>
-            </div>
-            <div class="icc-date-row__price">€17</div>
-            <a class="icc-btn-ticket" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Book Tickets</a>
-          </div>
-
-          <div class="icc-date-row">
-            <div class="icc-date-row__cal"><span class="icc-date-row__day">Thu – Sat</span><span class="icc-date-row__date">Dec 10–12</span></div>
-            <div class="icc-date-row__info">
-              <h4>Weekend Stand-Up Showcase</h4>
-              <p>Thursday 8:30pm (€13) • Friday &amp; Saturday 7:30pm &amp; 9:30pm (€17)</p>
-            </div>
-            <div class="icc-date-row__price">€13 – €17</div>
-            <a class="icc-btn-ticket" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Book Tickets</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="icc-posters-section" id="weekend-lineups">
-      <div class="icc-wrap">
-        <div class="icc-posters-head">
-          <h2>Upcoming Weekend Lineups</h2>
-          <a href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Reserve Your Seats →</a>
-        </div>
-        <div class="icc-posters-grid">
-          <a class="icc-poster-card" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2026/12/InternationalThurs_Socials_Dec3.jpg" alt="Thursday Dec 3 Lineup" />
-          </a>
-          <a class="icc-poster-card" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2026/12/InternationalFriSat_Socials_Dec45.jpg" alt="Fri & Sat Dec 4-5 Lineup" />
-          </a>
-          <a class="icc-poster-card" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2026/11/dec-10-11-12.jpg" alt="Dec 10-12 Lineup" />
-          </a>
-          <a class="icc-poster-card" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2026/11/dec-17-18-19.jpg" alt="Dec 17-19 Lineup" />
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="icc-editorial" id="about-mc">
-      <div class="icc-wrap">
-        <div class="icc-split icc-split--reverse">
-          <div class="icc-split__media" style="aspect-ratio: 4 / 5;">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2025/08/DAVINCI-EXPORTS_1.1.2.jpeg"
-                 alt="Simon O'Keeffe — Resident MC" style="object-position: center top;" />
-          </div>
-          <div class="icc-split__copy">
-            <p class="icc-hero__loc" style="margin-bottom:6px;">Resident Host &amp; MC</p>
-            <h2>Simon O’Keeffe</h2>
-            <p>
-              One of Ireland’s sharpest and most experienced club MCs, Simon O’Keeffe steers the room every Thursday, Friday, and Saturday night—warming up packed Dublin crowds and keeping the energy electric between headline acts.
-            </p>
-            <div class="icc-quote-grid">
-              <div class="icc-quote-card"><p>“Hilarious… a master of crowd work.”</p><cite>DublinEvents.com</cite></div>
-              <div class="icc-quote-card"><p>“Seriously funny.”</p><cite>Bob The Drag Queen</cite></div>
-              <div class="icc-quote-card"><p>“A staple of the Irish comedy scene.”</p><cite>LADBible.com</cite></div>
-              <div class="icc-quote-card"><p>“Sharp, effortless stage presence.”</p><cite>TVBomb.co.uk</cite></div>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <a class="icc-btn-info" href="https://www.instagram.com/thesimonokeeffe/" target="_blank" rel="noopener">Instagram</a>
-              <a class="icc-btn-info" href="https://www.tiktok.com/@thesimonokeeffe" target="_blank" rel="noopener">TikTok</a>
-              <a class="icc-btn-info" href="https://www.youtube.com/@simonokeeffecomedy" target="_blank" rel="noopener">YouTube</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ================= PAGE 3: UNIFIED SUNDAY – WEDNESDAY ================= -->
-  <main id="page-sunwed" class="icc-page-view">
-    <section class="icc-subhero">
-      <img class="icc-subhero__img"
+    <!-- FULL-BLEED CROWD BAND: GIFT VOUCHERS -->
+    <section class="icc-crowd-band">
+      <img class="icc-crowd-band__bg"
            src="https://intercomedydublin.com/wp-content/uploads/2022/12/DUBLIN-COMEDY-IMPROV-1.jpg"
-           alt="Laughing crowd upstairs at The International Bar" />
-      <div class="icc-subhero__vignette"></div>
-      <div class="icc-subhero__inner">
-        <p class="icc-hero__loc">The International Bar • 23 Wicklow Street</p>
-        <h1>Sunday – Wednesday</h1>
-        <p>
-          From Ireland’s longest-running improv troupe on Sundays to free Monday open-mic nights and the legendary Comedy Cellar every Wednesday.
-        </p>
-        <div class="icc-anchor-tabs">
-          <a href="#sunday">Sunday · Improv</a>
-          <a href="#monday">Monday · Cheeky Monkey (Free)</a>
-          <a href="#tuesday">Tuesday · Specials</a>
-          <a href="#wednesday">Wednesday · The Comedy Cellar</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="icc-wrap icc-midweek-list">
-      <article id="sunday" class="icc-club-row">
-        <div class="icc-club-row__media">
-          <img src="https://intercomedydublin.com/wp-content/uploads/2022/12/DUBLIN-COMEDY-IMPROV-4.jpg" alt="The Dublin Comedy Improv" />
-          <span class="icc-club-row__day-pill">Every Sunday</span>
-        </div>
-        <div class="icc-club-row__body">
-          <h2>The Dublin Comedy Improv</h2>
-          <div class="icc-club-row__facts">
-            <div>Doors 7:30pm • Show 8:00pm</div>
-            <span>Upstairs Room</span>
-            <span>€10 online (+fee) / €12 door</span>
-          </div>
-          <p>
-            The longest-running improv troupe in Ireland and second-longest in Europe. Every scene, song, and character is created completely on the spot from audience suggestions. They have shared stages with Paul Merton, Julian Clary, Josie Lawrence, and Rich Hall.
-          </p>
-          <div class="icc-club-row__actions">
-            <a class="icc-btn-ticket" href="https://intercomedydublin.com/eventbrite-event/dublin-comedy-improv-sundays-at-the-international-2/" target="_blank" rel="noopener">Book Sunday Tickets</a>
-            <a class="icc-btn-info" href="https://www.instagram.com/dublincomedyimprov/" target="_blank" rel="noopener">Instagram</a>
-            <span class="icc-club-row__email"><a href="mailto:thedublinimprov@gmail.com">thedublinimprov@gmail.com</a></span>
-          </div>
-        </div>
-      </article>
-
-      <article id="monday" class="icc-club-row">
-        <div class="icc-club-row__media">
-          <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-01-scaled.jpg" alt="Cheeky Monkey Open Mic" />
-          <span class="icc-club-row__day-pill" style="background:#22c55e; color:#052e16;">Every Monday • Free</span>
-        </div>
-        <div class="icc-club-row__body">
-          <h2>Cheeky Monkey Open Mic</h2>
-          <div class="icc-club-row__facts">
-            <div>Doors 6:30pm • Show 7:00pm</div>
-            <span>Downstairs Basement</span>
-            <span>Free Admission</span>
-          </div>
-          <p>
-            Start the week downstairs in the basement of The International Bar. Catch Dublin’s rising stand-ups alongside surprise established acts trying out brand-new material. Free entry—arrive early to grab a table.
-          </p>
-          <div class="icc-club-row__actions">
-            <a class="icc-btn-ticket" href="mailto:cheekymonkeycomedyclub@gmail.com">Enquire / Open Mic Spots</a>
-            <button class="icc-btn-info" onclick="switchPage('findus')">Venue Map</button>
-            <span class="icc-club-row__email"><a href="mailto:cheekymonkeycomedyclub@gmail.com">cheekymonkeycomedyclub@gmail.com</a></span>
-          </div>
-        </div>
-      </article>
-
-      <article id="tuesday" class="icc-club-row">
-        <div class="icc-club-row__media">
-          <img src="https://intercomedydublin.com/wp-content/uploads/2024/11/UndergroundWebsitePics-17.jpg" alt="Tuesday Specials" />
-          <span class="icc-club-row__day-pill">Selected Tuesdays</span>
-        </div>
-        <div class="icc-club-row__body">
-          <h2>Tuesday Specials &amp; Guest Nights</h2>
-          <div class="icc-club-row__facts">
-            <div>Check Live Calendar</div>
-            <span>23 Wicklow Street</span>
-            <span>Work-in-Progress &amp; Guest Clubs</span>
-          </div>
-          <p>
-            Throughout the year we host touring solo shows, festival previews, and guest comedy nights on Tuesdays. Check our live Eventbrite listing for upcoming Tuesday dates or book ahead for Wednesday’s Comedy Cellar.
-          </p>
-          <div class="icc-club-row__actions">
-            <button class="icc-btn-ticket" onclick="switchPage('tickets')">View Live Calendar</button>
-            <a class="icc-btn-info" href="#wednesday">See Wednesday Cellar ↓</a>
-            <span class="icc-club-row__email"><a href="mailto:mail@intercomedydublin.com">mail@intercomedydublin.com</a></span>
-          </div>
-        </div>
-      </article>
-
-      <article id="wednesday" class="icc-club-row">
-        <div class="icc-club-row__media icc-club-row__media--crest">
-          <img src="https://intercomedydublin.com/wp-content/uploads/2022/11/cellarsquare.jpg" alt="The Comedy Cellar Crest" />
-          <span class="icc-club-row__day-pill">Every Wednesday</span>
-        </div>
-        <div class="icc-club-row__body">
-          <h2>The Comedy Cellar</h2>
-          <div class="icc-club-row__facts">
-            <div>Doors 7:30pm • Show 8:00pm</div>
-            <span>Upstairs Room</span>
-            <span>€15 • Est. 1988</span>
-          </div>
-          <p>
-            Ireland’s oldest stand-up comedy club, founded in 1988 by Ardal O’Hanlon, Barry Murphy, and Kevin Gildea. Serving up the cream of Irish and international stand-up every Wednesday night, hosted by resident MCs Duane Doogan and Fiona Frawley.
-          </p>
-          <div class="icc-club-row__actions">
-            <a class="icc-btn-ticket" href="https://www.eventbrite.ie/d/ireland--dublin/the-international-bar/" target="_blank" rel="noopener">Book Wednesday Tickets</a>
-            <a class="icc-btn-info" href="https://www.instagram.com/thecomedycellardublin/" target="_blank" rel="noopener">@thecomedycellardublin</a>
-            <span class="icc-club-row__email"><a href="mailto:comedycellardublin@gmail.com">comedycellardublin@gmail.com</a></span>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section class="icc-voucher-strip">
-      <div class="icc-wrap" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
-        <div>
-          <h3>Looking for Thursday, Friday or Saturday?</h3>
-          <p>Our flagship weekend showcase runs upstairs Thu–Sat, plus The Underground Comedy Club in the basement every Saturday (€10).</p>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button class="icc-btn-ticket" onclick="switchPage('weekend')">Thurs – Sat Shows →</button>
-          <button class="icc-btn-info" onclick="switchPage('underground')">Underground (Sat)</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ================= PAGE 4: UNDERGROUND (BASEMENT) ================= -->
-  <main id="page-underground" class="icc-page-view">
-    <section class="icc-subhero">
-      <img class="icc-subhero__img"
-           src="https://intercomedydublin.com/wp-content/uploads/2024/11/UndergroundWebsitePics-17.jpg"
-           alt="The Underground Comedy Club live in the basement" style="object-position: center 20%;" />
-      <div class="icc-subhero__vignette"></div>
-      <div class="icc-subhero__inner">
-        <p class="icc-hero__loc">The Basement • 23 Wicklow Street, Dublin 2</p>
-        <h1>The Underground Comedy Club</h1>
-        <p>
-          Dublin’s best-value Saturday night comedy show—downstairs in the intimate basement of The International Bar, every Saturday and selected Fridays.
-        </p>
-        <div class="icc-anchor-tabs">
-          <a href="https://www.eventbrite.ie/e/underground-comedy-club-tickets-1095195442049" target="_blank" rel="noopener"
-             style="background:var(--icc-yellow); color:#09090b; border-color:var(--icc-yellow);">Book €10 Tickets on Eventbrite →</a>
-          <a href="mailto:undergroundcomedydublin@gmail.com">Email Underground</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="icc-editorial">
-      <div class="icc-wrap">
-        <div class="icc-split">
-          <div class="icc-split__copy">
-            <h2>Intimate, Raw &amp; €10 Every Saturday</h2>
+           alt="" aria-hidden="true" />
+      <div class="icc-wrap icc-crowd-band__inner">
+        <div class="icc-print-split icc-print-split--flip">
+          <div class="icc-editorial-copy">
+            <h2>Comedy gift vouchers.</h2>
             <p>
-              Located directly beneath Ireland’s most famous comedy venue at 23 Wicklow Street, The Underground Comedy Club brings together Dublin’s sharpest rising talent, touring pros, and unannounced drop-in guests for the cheapest Saturday night comedy ticket in the city.
+              Give a proper night out in Dublin city centre. Gift vouchers are available from €35 to €150, emailed immediately after purchase, and valid for five years across any Thursday, Friday or Saturday show.
             </p>
-            <p>Hosted weekly by <strong>Jason Brennan &amp; Patrick Conlon</strong>.</p>
-
-            <ul class="icc-times-list">
-              <li><strong>When</strong><span>Saturdays &amp; Selected Fridays</span></li>
-              <li><strong>Doors / Show</strong><span>Doors 8:00pm • Show 8:30pm</span></li>
-              <li><strong>Tickets</strong><span>Advance &amp; Door <b>€10</b></span></li>
-              <li><strong>Room</strong><span>Basement, The International Bar, 23 Wicklow St</span></li>
-              <li><strong>Enquiries</strong><span><a href="mailto:undergroundcomedydublin@gmail.com" style="color:var(--icc-yellow);">undergroundcomedydublin@gmail.com</a></span></li>
-            </ul>
-
-            <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <a class="icc-btn-ticket" href="https://www.eventbrite.ie/e/underground-comedy-club-tickets-1095195442049" target="_blank" rel="noopener">Book Saturday Tickets (€10)</a>
-              <button class="icc-btn-info" onclick="switchPage('findus')">Find Us</button>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:18px; margin-top:22px;">
+              <button class="icc-btn-offset" onclick="switchPage('vouchers')">Buy Gift Vouchers</button>
+              <a href="https://intercomedydublin.com/gift-card-balance/" target="_blank" rel="noopener"
+                 style="color:#fff; font-size:12.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; border-bottom:1px solid var(--icc-yellow); padding-bottom:2px;">
+                Check Voucher Balance
+              </a>
             </div>
           </div>
 
-          <div class="icc-split__media" style="background:#141418; padding:32px; border:1px solid var(--icc-line); display:flex; flex-direction:column; align-items:center; gap:20px;">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2025/06/Comedy-Underground-Circle-logo.png"
-                 alt="The Underground Comedy Club Logo" style="max-width:260px; width:100%; height:auto; object-fit:contain;" />
-            <p style="margin:0; font-size:13px; color:var(--icc-muted); text-align:center;">
-              18+ only • Unreserved seating • Enter via The International Bar and head downstairs to the basement showroom.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ================= PAGE 5: TICKETS HUB ================= -->
-  <main id="page-tickets" class="icc-page-view">
-    <section class="icc-subhero" style="min-height:330px;">
-      <img class="icc-subhero__img"
-           src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-03-scaled.jpg"
-           alt="Packed room at The International Comedy Club Dublin" />
-      <div class="icc-subhero__vignette"></div>
-      <div class="icc-subhero__inner">
-        <p class="icc-hero__loc">23 Wicklow Street, Dublin 2 • Six Nights a Week</p>
-        <h1>Book Tickets</h1>
-        <p>
-          Choose your club below or browse our weekly show schedule. All shows are 18+ with unreserved seating and doors opening 30 minutes before showtime.
-        </p>
-      </div>
-    </section>
-
-    <section class="icc-editorial" style="padding-bottom:24px;">
-      <div class="icc-wrap">
-        <div class="icc-posters-head">
-          <h2>Select a Club</h2>
-          <a href="https://www.eventbrite.ie/d/ireland--dublin/the-international-bar/" target="_blank" rel="noopener">All Shows on Eventbrite →</a>
-        </div>
-
-        <div class="icc-crest-grid">
-          <button class="icc-crest-card" onclick="switchPage('weekend')">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/InternationalComedyClub-NEW.png" alt="International Comedy Club" />
-            <strong>International Comedy Club</strong>
-            <span>Thu–Sat • €13–€17</span>
-          </button>
-          <button class="icc-crest-card" onclick="switchPage('sunwed','wednesday')">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2022/11/cellarsquare.jpg" alt="The Comedy Cellar" />
-            <strong>The Comedy Cellar</strong>
-            <span>Wednesdays • €15</span>
-          </button>
-          <button class="icc-crest-card" onclick="switchPage('sunwed','sunday')">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2022/12/DUBLIN-COMEDY-IMPROV-4.jpg" alt="Dublin Comedy Improv" />
-            <strong>Dublin Comedy Improv</strong>
-            <span>Sundays • €10–€12</span>
-          </button>
-          <button class="icc-crest-card" onclick="switchPage('underground')">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2025/06/Comedy-Underground-Circle-logo.png" alt="Underground Comedy Club" />
-            <strong>Underground Basement</strong>
-            <span>Saturdays • €10</span>
-          </button>
-          <button class="icc-crest-card" onclick="switchPage('sunwed','monday')">
-            <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-01-scaled.jpg" alt="Cheeky Monkey Open Mic" />
-            <strong>Cheeky Monkey Open Mic</strong>
-            <span style="color:#22c55e;">Mondays • FREE</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section class="icc-editorial" style="padding-top:20px;">
-      <div class="icc-wrap">
-        <div class="icc-posters-head">
-          <h2>Weekly Show Schedule</h2>
-          <a href="#vouchers" onclick="switchPage('vouchers'); return false;">Looking for Gift Vouchers? →</a>
-        </div>
-
-        <div class="icc-date-list">
-          <div class="icc-date-row">
-            <div class="icc-date-row__cal"><span class="icc-date-row__day">Every</span><span class="icc-date-row__date">Thu</span></div>
-            <div class="icc-date-row__info">
-              <h4>The International Comedy Club (Upstairs)</h4>
-              <p>Doors 8:00pm • Show 8:30pm • Resident MC Simon O’Keeffe</p>
-            </div>
-            <div class="icc-date-row__price">€13</div>
-            <a class="icc-btn-ticket" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Book Thu</a>
-          </div>
-
-          <div class="icc-date-row">
-            <div class="icc-date-row__cal"><span class="icc-date-row__day">Every</span><span class="icc-date-row__date">Fri &amp; Sat</span></div>
-            <div class="icc-date-row__info">
-              <h4>The International Comedy Club — Early &amp; Late Shows (Upstairs)</h4>
-              <p>Early: 7:30pm (Doors 7pm) • Late: 9:30pm (Doors 9pm)</p>
-            </div>
-            <div class="icc-date-row__price">€17</div>
-            <a class="icc-btn-ticket" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Book Fri/Sat</a>
-          </div>
-
-          <div class="icc-date-row">
-            <div class="icc-date-row__cal"><span class="icc-date-row__day">Every</span><span class="icc-date-row__date">Sat</span></div>
-            <div class="icc-date-row__info">
-              <h4>The Underground Comedy Club (Basement)</h4>
-              <p>Doors 8:00pm • Show 8:30pm • Hosted by Jason Brennan &amp; Patrick Conlon</p>
-            </div>
-            <div class="icc-date-row__price">€10</div>
-            <a class="icc-btn-ticket" href="https://www.eventbrite.ie/e/underground-comedy-club-tickets-1095195442049" target="_blank" rel="noopener">Book Sat</a>
-          </div>
-
-          <div class="icc-date-row">
-            <div class="icc-date-row__cal"><span class="icc-date-row__day">Every</span><span class="icc-date-row__date">Sun</span></div>
-            <div class="icc-date-row__info">
-              <h4>The Dublin Comedy Improv (Upstairs)</h4>
-              <p>Doors 7:30pm • Show 8:00pm • Ireland’s longest-running improv troupe</p>
-            </div>
-            <div class="icc-date-row__price">€10 / €12</div>
-            <a class="icc-btn-ticket" href="https://intercomedydublin.com/eventbrite-event/dublin-comedy-improv-sundays-at-the-international-2/" target="_blank" rel="noopener">Book Sun</a>
-          </div>
-
-          <div class="icc-date-row">
-            <div class="icc-date-row__cal"><span class="icc-date-row__day">Every</span><span class="icc-date-row__date">Mon</span></div>
-            <div class="icc-date-row__info">
-              <h4>Cheeky Monkey Open Mic (Downstairs Basement)</h4>
-              <p>Doors 6:30pm • Show 7:00pm • Free admission — arrive early for seats</p>
-            </div>
-            <div class="icc-date-row__price" style="color:#22c55e;">FREE</div>
-            <a class="icc-btn-info" href="mailto:cheekymonkeycomedyclub@gmail.com">Enquire</a>
-          </div>
-
-          <div class="icc-date-row">
-            <div class="icc-date-row__cal"><span class="icc-date-row__day">Every</span><span class="icc-date-row__date">Wed</span></div>
-            <div class="icc-date-row__info">
-              <h4>The Comedy Cellar — Est. 1988 (Upstairs)</h4>
-              <p>Doors 7:30pm • Show 8:00pm • Hosted by Duane Doogan &amp; Fiona Frawley</p>
-            </div>
-            <div class="icc-date-row__price">€15</div>
-            <a class="icc-btn-ticket" href="https://www.eventbrite.ie/d/ireland--dublin/the-international-bar/" target="_blank" rel="noopener">Book Wed</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ================= PAGE 6: GIFT VOUCHERS ================= -->
-  <main id="page-vouchers" class="icc-page-view">
-    <section class="icc-subhero" style="min-height:310px;">
-      <img class="icc-subhero__img"
-           src="https://intercomedydublin.com/wp-content/uploads/2022/12/DUBLIN-COMEDY-IMPROV-1.jpg"
-           alt="Laughing crowd at The International Comedy Club Dublin" />
-      <div class="icc-subhero__vignette"></div>
-      <div class="icc-subhero__inner">
-        <p class="icc-hero__loc">Instant Email Delivery • Valid for 5 Years</p>
-        <h1>Gift Vouchers</h1>
-        <p>
-          Treat someone to a night of live stand-up at Ireland’s home of comedy. Delivered immediately by email and redeemable across our Thursday, Friday, and Saturday shows.
-        </p>
-      </div>
-    </section>
-
-    <section class="icc-editorial">
-      <div class="icc-wrap icc-voucher-layout">
-        <div>
-          <div class="icc-voucher-strip__img" style="margin-bottom:20px;">
+          <div class="icc-tilted-photo icc-tilted-photo--color">
             <img src="https://intercomedydublin.com/wp-content/uploads/2022/12/Gift-Voucher-940-%C3%97-400px.jpg"
-                 alt="The International Comedy Club Dublin Gift Voucher" style="width:100%;" />
+                 alt="The International Comedy Club Gift Voucher" style="aspect-ratio: 16 / 9; object-fit: cover;" />
           </div>
-          <h2 style="font-family:var(--icc-serif); font-size:1.75rem; margin:0 0 10px;">How Vouchers Work</h2>
-          <ul class="icc-times-list">
-            <li><strong>Valid Shows</strong><span>Thursday, Friday &amp; Saturday flagship shows</span></li>
-            <li><strong>Expiry</strong><span>Valid for <b>5 Years</b> from purchase date</span></li>
-            <li><strong>Delivery</strong><span>Emailed instantly to you or your recipient</span></li>
-            <li><strong>Typical Value</strong><span>€35 covers 2 Friday/Saturday tickets (€17 each)</span></li>
-          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 2. THURS – SAT PAGE ================= -->
+  <main id="page-weekend" class="icc-page-view">
+
+    <section class="icc-masthead-dark">
+      <img class="icc-masthead-dark__bg"
+           src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-46-scaled.jpg"
+           alt="Thursday, Friday and Saturday comedy showcase" />
+      <div class="icc-wrap icc-masthead-dark__inner">
+        <p class="icc-hero__kicker">Upstairs Room, 23 Wicklow Street</p>
+        <h1>Thursday, Friday &amp; Saturday.</h1>
+        <p>
+          Our flagship weekend stand-up showcase featuring Ireland’s top headliners and international guests, hosted by resident MC Simon O’Keeffe. Strictly 18+, unreserved seating, no stag or hen parties.
+        </p>
+      </div>
+    </section>
+
+    <!-- CRISP WHITE BOX OFFICE LEDGER ON SUBTLE DARK BRICK -->
+    <section class="icc-brick-band icc-shows-band" id="weekend-tickets">
+      <div class="icc-wrap">
+        <div class="icc-shows-top">
+          <h2>Upcoming weekend dates.</h2>
+          <a href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener"
+             class="icc-band-link" style="color:var(--icc-yellow); border-bottom-color:var(--icc-yellow);">
+            Full Eventbrite Calendar →
+          </a>
         </div>
 
-        <div class="icc-voucher-card">
-          <p class="icc-hero__loc" style="margin-bottom:6px;">Select Voucher Value</p>
-          <h3 style="font-family:var(--icc-serif); font-size:1.6rem; margin:0 0 4px;">International Comedy Club Voucher</h3>
-          <p style="font-size:13.5px; color:var(--icc-muted); margin:0;">Choose an amount from €35 to €150</p>
+        <div class="icc-boxoffice">
+          <div class="icc-boxoffice__row">
+            <div class="icc-boxoffice__date"><small>Thursday</small><strong>3 Dec</strong></div>
+            <div class="icc-boxoffice__info">
+              <h4>Thursday Night Stand-Up</h4>
+              <p>Doors 8:00pm, Show 8:30pm. Upstairs at The International Bar.</p>
+            </div>
+            <div class="icc-boxoffice__price">€13</div>
+            <a class="icc-btn-navy" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Buy Tickets</a>
+          </div>
+          <div class="icc-boxoffice__row">
+            <div class="icc-boxoffice__date"><small>Friday</small><strong>4 Dec</strong></div>
+            <div class="icc-boxoffice__info">
+              <h4>Friday Headline Shows (Early &amp; Late)</h4>
+              <p>Early Show 7:30pm (Doors 7pm) and Late Show 9:30pm (Doors 9pm).</p>
+            </div>
+            <div class="icc-boxoffice__price">€17</div>
+            <a class="icc-btn-navy" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Buy Tickets</a>
+          </div>
+          <div class="icc-boxoffice__row">
+            <div class="icc-boxoffice__date"><small>Saturday</small><strong>5 Dec</strong></div>
+            <div class="icc-boxoffice__info">
+              <h4>Saturday Headline Shows (Early &amp; Late)</h4>
+              <p>Early Show 7:30pm (Doors 7pm) and Late Show 9:30pm (Doors 9pm).</p>
+            </div>
+            <div class="icc-boxoffice__price">€17</div>
+            <a class="icc-btn-navy" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Buy Tickets</a>
+          </div>
+          <div class="icc-boxoffice__row">
+            <div class="icc-boxoffice__date"><small>Thu – Sat</small><strong>10–12 Dec</strong></div>
+            <div class="icc-boxoffice__info">
+              <h4>Weekend Stand-Up Showcase</h4>
+              <p>Thursday 8:30pm (€13). Friday and Saturday 7:30pm &amp; 9:30pm (€17).</p>
+            </div>
+            <div class="icc-boxoffice__price">€13 – €17</div>
+            <a class="icc-btn-navy" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Buy Tickets</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="icc-amount-grid" id="icc-voucher-amounts">
+    <!-- WARM CREAM EDITORIAL PROFILE: RESIDENT MC SIMON O'KEEFFE (studio portrait looks natural here!) -->
+    <section class="icc-paper-band icc-editorial-band" id="about-mc">
+      <div class="icc-wrap">
+        <div class="icc-print-split">
+          <div>
+            <img src="https://intercomedydublin.com/wp-content/uploads/2025/08/DAVINCI-EXPORTS_1.1.2.jpeg"
+                 alt="Simon O'Keeffe — Resident MC at The International Comedy Club"
+                 style="width:100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; box-shadow: 0 14px 30px rgba(0,0,0,0.14);" />
+          </div>
+          <div class="icc-editorial-copy">
+            <p style="font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--icc-crimson); margin-bottom:6px;">Resident Host &amp; MC</p>
+            <h2>Simon O’Keeffe.</h2>
+            <p>
+              One of Ireland’s most experienced club MCs, Simon hosts the upstairs room every Thursday, Friday and Saturday night, keeping packed Wicklow Street crowds warm between headline sets.
+            </p>
+
+            <ul class="icc-ledger">
+              <li><strong>“Hilarious, a master of crowd work.”</strong><span>DublinEvents.com</span></li>
+              <li><strong>“Seriously funny.”</strong><span>Bob The Drag Queen</span></li>
+              <li><strong>“A staple of the Irish comedy scene.”</strong><span>LADBible.com</span></li>
+              <li><strong>“Sharp, effortless stage presence.”</strong><span>TVBomb.co.uk</span></li>
+            </ul>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a class="icc-btn-navy" href="https://www.instagram.com/thesimonokeeffe/" target="_blank" rel="noopener">Instagram</a>
+              <a class="icc-btn-line" href="https://www.tiktok.com/@thesimonokeeffe" target="_blank" rel="noopener">TikTok</a>
+              <a class="icc-btn-line" href="https://www.youtube.com/@simonokeeffecomedy" target="_blank" rel="noopener">YouTube</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 3. UNIFIED SUNDAY – WEDNESDAY PAGE ================= -->
+  <main id="page-sunwed" class="icc-page-view">
+
+    <section class="icc-masthead-paper">
+      <div class="icc-wrap">
+        <p style="font-size:12px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--icc-crimson); margin-bottom:8px;">The International Bar, 23 Wicklow Street</p>
+        <h1>Sunday to Wednesday.</h1>
+        <p>
+          All four resident and midweek comedy nights together on one page, from Sunday’s improv institution to free Monday open-mic nights and Ireland’s oldest stand-up club every Wednesday.
+        </p>
+        <div class="icc-jump-links">
+          <a href="#sunday">Sunday · Improv</a>
+          <a href="#monday">Monday · Cheeky Monkey</a>
+          <a href="#tuesday">Tuesday · Specials</a>
+          <a href="#wednesday">Wednesday · Comedy Cellar</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="icc-brick-band">
+      <div class="icc-wrap icc-programme">
+
+        <!-- SUNDAY -->
+        <article id="sunday" class="icc-programme-card">
+          <div class="icc-programme-card__media">
+            <img src="https://intercomedydublin.com/wp-content/uploads/2022/12/DUBLIN-COMEDY-IMPROV-4.jpg" alt="The Dublin Comedy Improv" />
+            <span class="icc-programme-card__day">Every Sunday</span>
+          </div>
+          <div class="icc-programme-card__body">
+            <h2>The Dublin Comedy Improv</h2>
+            <div class="icc-programme-card__facts">
+              <span>Doors 7:30pm, Show 8:00pm</span>
+              <span>Upstairs Room</span>
+              <span>€10 online (+fee) / €12 door</span>
+            </div>
+            <p>
+              The longest-running improv troupe in Ireland and second-longest in Europe. Everything is created off the cuff from audience suggestions. They have shared stages with Paul Merton, Julian Clary, Josie Lawrence and Rich Hall.
+            </p>
+            <div class="icc-programme-card__foot">
+              <a class="icc-btn-navy" href="https://intercomedydublin.com/eventbrite-event/dublin-comedy-improv-sundays-at-the-international-2/" target="_blank" rel="noopener">Book Sunday Tickets</a>
+              <a class="icc-btn-line" href="https://www.instagram.com/dublincomedyimprov/" target="_blank" rel="noopener">Instagram</a>
+              <span class="icc-programme-card__email"><a href="mailto:thedublinimprov@gmail.com">thedublinimprov@gmail.com</a></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MONDAY -->
+        <article id="monday" class="icc-programme-card">
+          <div class="icc-programme-card__media">
+            <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-01-scaled.jpg" alt="Cheeky Monkey Open Mic" />
+            <span class="icc-programme-card__day" style="background:#146c43;">Every Monday · Free</span>
+          </div>
+          <div class="icc-programme-card__body">
+            <h2>Cheeky Monkey Open Mic</h2>
+            <div class="icc-programme-card__facts">
+              <span>Doors 6:30pm, Show 7:00pm</span>
+              <span>Downstairs Basement</span>
+              <span>Free Admission</span>
+            </div>
+            <p>
+              Start the week downstairs in the basement of The International Bar. Catch Dublin’s newest comics alongside experienced acts testing brand-new material. Free entry, arrive early to grab a seat.
+            </p>
+            <div class="icc-programme-card__foot">
+              <a class="icc-btn-navy" href="mailto:cheekymonkeycomedyclub@gmail.com">Open Mic Enquiries</a>
+              <button class="icc-btn-line" onclick="switchPage('findus')">Venue Map</button>
+              <span class="icc-programme-card__email"><a href="mailto:cheekymonkeycomedyclub@gmail.com">cheekymonkeycomedyclub@gmail.com</a></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- TUESDAY -->
+        <article id="tuesday" class="icc-programme-card">
+          <div class="icc-programme-card__media">
+            <img src="https://intercomedydublin.com/wp-content/uploads/2024/11/UndergroundWebsitePics-17.jpg" alt="Tuesday Specials" />
+            <span class="icc-programme-card__day" style="background:var(--icc-navy);">Selected Tuesdays</span>
+          </div>
+          <div class="icc-programme-card__body">
+            <h2>Tuesday Specials &amp; Guest Clubs</h2>
+            <div class="icc-programme-card__facts">
+              <span>Check Live Calendar</span>
+              <span>23 Wicklow Street</span>
+              <span>Solo Previews &amp; Guest Nights</span>
+            </div>
+            <p>
+              Throughout the year we host festival work-in-progress shows, touring solo gigs and guest clubs on Tuesday nights. Check the main box office listing for upcoming Tuesday dates.
+            </p>
+            <div class="icc-programme-card__foot">
+              <button class="icc-btn-navy" onclick="switchPage('tickets')">Check Box Office</button>
+              <a class="icc-btn-line" href="#wednesday">Wednesday Cellar ↓</a>
+              <span class="icc-programme-card__email"><a href="mailto:mail@intercomedydublin.com">mail@intercomedydublin.com</a></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- WEDNESDAY -->
+        <article id="wednesday" class="icc-programme-card">
+          <div class="icc-programme-card__media icc-programme-card__media--crest">
+            <img src="https://intercomedydublin.com/wp-content/uploads/2022/11/cellarsquare.jpg" alt="The Comedy Cellar Est. 1988" />
+            <span class="icc-programme-card__day">Every Wednesday</span>
+          </div>
+          <div class="icc-programme-card__body">
+            <h2>The Comedy Cellar</h2>
+            <div class="icc-programme-card__facts">
+              <span>Doors 7:30pm, Show 8:00pm</span>
+              <span>Upstairs Room</span>
+              <span>€15 · Est. 1988</span>
+            </div>
+            <p>
+              Ireland’s oldest stand-up comedy club, founded in 1988 by Ardal O’Hanlon, Barry Murphy and Kevin Gildea. Serving up the cream of Irish and international stand-up every Wednesday night, hosted by Duane Doogan and Fiona Frawley.
+            </p>
+            <div class="icc-programme-card__foot">
+              <a class="icc-btn-navy" href="https://www.eventbrite.ie/d/ireland--dublin/the-international-bar/" target="_blank" rel="noopener">Book Wednesday Tickets</a>
+              <a class="icc-btn-line" href="https://www.instagram.com/thecomedycellardublin/" target="_blank" rel="noopener">@thecomedycellardublin</a>
+              <span class="icc-programme-card__email"><a href="mailto:comedycellardublin@gmail.com">comedycellardublin@gmail.com</a></span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 4. UNDERGROUND (BASEMENT) ================= -->
+  <main id="page-underground" class="icc-page-view">
+
+    <section class="icc-masthead-dark">
+      <img class="icc-masthead-dark__bg"
+           src="https://intercomedydublin.com/wp-content/uploads/2024/11/UndergroundWebsitePics-17.jpg"
+           alt="The Underground Comedy Club basement show" style="object-position: center 20%;" />
+      <div class="icc-wrap icc-masthead-dark__inner">
+        <p class="icc-hero__kicker">The Basement, 23 Wicklow Street</p>
+        <h1>The Underground Comedy Club.</h1>
+        <p>
+          Dublin’s cheapest Saturday night comedy ticket, downstairs beneath The International Bar every Saturday and selected Fridays.
+        </p>
+      </div>
+    </section>
+
+    <section class="icc-paper-band icc-editorial-band">
+      <div class="icc-wrap">
+        <div class="icc-print-split icc-print-split--flip">
+          <div class="icc-editorial-copy">
+            <h2>€10 every Saturday night.</h2>
+            <p>
+              Located directly underneath Ireland’s most famous stand-up room, The Underground Comedy Club packs sharp rising talent, touring pros and surprise drop-in guests into an intimate basement showroom.
+            </p>
+            <p>Hosted weekly by <strong>Jason Brennan and Patrick Conlon</strong>.</p>
+
+            <ul class="icc-ledger">
+              <li><strong>Nights</strong><span>Saturdays &amp; selected Fridays</span></li>
+              <li><strong>Times</strong><span>Doors 8:00pm, Show 8:30pm</span></li>
+              <li><strong>Admission</strong><span>Online &amp; Door <b>€10</b></span></li>
+              <li><strong>Room</strong><span>Basement, The International Bar</span></li>
+              <li><strong>Contact</strong><span><a href="mailto:undergroundcomedydublin@gmail.com" style="color:var(--icc-crimson); font-weight:700;">undergroundcomedydublin@gmail.com</a></span></li>
+            </ul>
+
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <a class="icc-btn-offset" href="https://www.eventbrite.ie/e/underground-comedy-club-tickets-1095195442049" target="_blank" rel="noopener">Book €10 Tickets</a>
+              <button class="icc-btn-line" onclick="switchPage('findus')">Venue Directions</button>
+            </div>
+          </div>
+
+          <div style="text-align:center; padding:32px; background:#fff; border:1px solid var(--icc-line-light);">
+            <img src="https://intercomedydublin.com/wp-content/uploads/2025/06/Comedy-Underground-Circle-logo.png"
+                 alt="The Underground Comedy Club Crest" style="max-width:280px; margin:0 auto 18px;" />
+            <p style="margin:0; font-size:13.5px; color:var(--icc-ink-muted);">
+              18+ only. Unreserved seating. Enter via The International Bar and head down the stairs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 5. TICKETS / BOX OFFICE ================= -->
+  <main id="page-tickets" class="icc-page-view">
+
+    <section class="icc-masthead-paper">
+      <div class="icc-wrap">
+        <p style="font-size:12px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--icc-crimson); margin-bottom:8px;">Box Office, 23 Wicklow Street</p>
+        <h1>Book Tickets.</h1>
+        <p>
+          Six nights of live comedy across our upstairs and basement rooms. Doors open 30 minutes before every show. All shows are 18+ with unreserved seating.
+        </p>
+      </div>
+    </section>
+
+    <section class="icc-brick-band icc-shows-band">
+      <div class="icc-wrap">
+        <div class="icc-shows-top">
+          <h2>Weekly box office.</h2>
+          <a href="https://www.eventbrite.ie/d/ireland--dublin/the-international-bar/" target="_blank" rel="noopener"
+             class="icc-band-link" style="color:var(--icc-yellow); border-bottom-color:var(--icc-yellow);">
+            All Shows on Eventbrite →
+          </a>
+        </div>
+
+        <div class="icc-boxoffice">
+          <div class="icc-boxoffice__row">
+            <div class="icc-boxoffice__date"><small>Every</small><strong>Thursday</strong></div>
+            <div class="icc-boxoffice__info">
+              <h4>The International Comedy Club (Upstairs)</h4>
+              <p>Doors 8:00pm, Show 8:30pm. Hosted by Simon O’Keeffe.</p>
+            </div>
+            <div class="icc-boxoffice__price">€13</div>
+            <a class="icc-btn-navy" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Book Thu</a>
+          </div>
+
+          <div class="icc-boxoffice__row">
+            <div class="icc-boxoffice__date"><small>Every</small><strong>Fri &amp; Sat</strong></div>
+            <div class="icc-boxoffice__info">
+              <h4>The International Comedy Club (Early &amp; Late, Upstairs)</h4>
+              <p>Early Show 7:30pm (Doors 7pm) and Late Show 9:30pm (Doors 9pm).</p>
+            </div>
+            <div class="icc-boxoffice__price">€17</div>
+            <a class="icc-btn-navy" href="https://www.eventbrite.ie/o/theinternational-comedy-club-dublin-50407800793" target="_blank" rel="noopener">Book Fri/Sat</a>
+          </div>
+
+          <div class="icc-boxoffice__row">
+            <div class="icc-boxoffice__date"><small>Every</small><strong>Saturday</strong></div>
+            <div class="icc-boxoffice__info">
+              <h4>The Underground Comedy Club (Basement)</h4>
+              <p>Doors 8:00pm, Show 8:30pm. Hosted by Jason Brennan &amp; Patrick Conlon.</p>
+            </div>
+            <div class="icc-boxoffice__price">€10</div>
+            <a class="icc-btn-navy" href="https://www.eventbrite.ie/e/underground-comedy-club-tickets-1095195442049" target="_blank" rel="noopener">Book Sat</a>
+          </div>
+
+          <div class="icc-boxoffice__row">
+            <div class="icc-boxoffice__date"><small>Every</small><strong>Sunday</strong></div>
+            <div class="icc-boxoffice__info">
+              <h4>The Dublin Comedy Improv (Upstairs)</h4>
+              <p>Doors 7:30pm, Show 8:00pm. Ireland’s longest-running improv troupe.</p>
+            </div>
+            <div class="icc-boxoffice__price">€10 / €12</div>
+            <a class="icc-btn-navy" href="https://intercomedydublin.com/eventbrite-event/dublin-comedy-improv-sundays-at-the-international-2/" target="_blank" rel="noopener">Book Sun</a>
+          </div>
+
+          <div class="icc-boxoffice__row">
+            <div class="icc-boxoffice__date"><small>Every</small><strong>Monday</strong></div>
+            <div class="icc-boxoffice__info">
+              <h4>Cheeky Monkey Open Mic (Basement)</h4>
+              <p>Doors 6:30pm, Show 7:00pm. Free entry, arrive early for tables.</p>
+            </div>
+            <div class="icc-boxoffice__price" style="color:#146c43;">FREE</div>
+            <a class="icc-btn-line" href="mailto:cheekymonkeycomedyclub@gmail.com">Enquire</a>
+          </div>
+
+          <div class="icc-boxoffice__row">
+            <div class="icc-boxoffice__date"><small>Every</small><strong>Wednesday</strong></div>
+            <div class="icc-boxoffice__info">
+              <h4>The Comedy Cellar (Upstairs, Est. 1988)</h4>
+              <p>Doors 7:30pm, Show 8:00pm. Hosted by Duane Doogan &amp; Fiona Frawley.</p>
+            </div>
+            <div class="icc-boxoffice__price">€15</div>
+            <a class="icc-btn-navy" href="https://www.eventbrite.ie/d/ireland--dublin/the-international-bar/" target="_blank" rel="noopener">Book Wed</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 6. GIFT VOUCHERS ================= -->
+  <main id="page-vouchers" class="icc-page-view">
+
+    <section class="icc-masthead-paper">
+      <div class="icc-wrap">
+        <p style="font-size:12px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--icc-crimson); margin-bottom:8px;">Valid 5 Years · Instant Email Delivery</p>
+        <h1>Gift Vouchers.</h1>
+        <p>
+          Give a night of stand-up at Ireland’s home of comedy. Delivered immediately by email and valid across all Thursday, Friday and Saturday shows.
+        </p>
+      </div>
+    </section>
+
+    <section class="icc-paper-band" style="padding: 36px 0 72px;">
+      <div class="icc-wrap icc-voucher-grid">
+        <div>
+          <img src="https://intercomedydublin.com/wp-content/uploads/2022/12/Gift-Voucher-940-%C3%97-400px.jpg"
+               alt="The International Comedy Club Gift Voucher"
+               style="width:100%; box-shadow: 0 14px 28px rgba(0,0,0,0.14); margin-bottom:24px;" />
+          <div class="icc-editorial-copy">
+            <h2 style="font-size:1.75rem;">How vouchers work.</h2>
+            <ul class="icc-ledger">
+              <li><strong>Redeemable for</strong><span>Thursday, Friday &amp; Saturday flagship shows</span></li>
+              <li><strong>Valid for</strong><span><b>5 Years</b> from date of purchase</span></li>
+              <li><strong>Delivery</strong><span>Sent instantly by email</span></li>
+              <li><strong>Guide price</strong><span>€35 covers two weekend tickets (€17 each)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="icc-voucher-panel">
+          <h3 style="font-family:var(--icc-serif); font-size:1.65rem; margin:0 0 4px;">Select voucher amount</h3>
+          <p style="font-size:13.5px; color:var(--icc-ink-muted); margin:0;">Choose any amount between €35 and €150.</p>
+
+          <div class="icc-amount-row" id="icc-voucher-amounts">
             <button type="button" class="icc-amount-btn is-selected" data-val="35">€35</button>
             <button type="button" class="icc-amount-btn" data-val="50">€50</button>
             <button type="button" class="icc-amount-btn" data-val="75">€75</button>
@@ -841,177 +772,187 @@
             <button type="button" class="icc-amount-btn" data-val="150">€150</button>
           </div>
 
-          <div class="icc-field">
+          <div class="icc-input-group">
             <label for="v-to">Recipient Email</label>
             <input id="v-to" type="email" placeholder="friend@example.com" />
           </div>
-          <div class="icc-field">
+          <div class="icc-input-group">
             <label for="v-from">From</label>
             <input id="v-from" type="text" placeholder="Your name" />
           </div>
-          <div class="icc-field">
+          <div class="icc-input-group">
             <label for="v-msg">Personal Message (Optional)</label>
-            <textarea id="v-msg" rows="2" placeholder="Enjoy a night of laughs on Wicklow Street!"></textarea>
+            <textarea id="v-msg" rows="2" placeholder="Enjoy a night of comedy on Wicklow Street."></textarea>
           </div>
 
-          <a class="icc-btn-ticket" id="icc-voucher-cta"
+          <a class="icc-btn-offset" id="icc-voucher-cta"
              href="https://intercomedydublin.com/product/gift-vouchers/" target="_blank" rel="noopener"
-             style="width:100%; padding:14px 20px; font-size:14px;">
-            Buy €35 Gift Voucher →
+             style="width:100%;">
+            Buy €35 Gift Voucher
           </a>
-          <p style="margin:10px 0 0; font-size:12px; color:var(--icc-muted); text-align:center;">
-            Secure checkout via WooCommerce &amp; Square • <a href="https://intercomedydublin.com/gift-card-balance/" target="_blank" rel="noopener" style="color:var(--icc-yellow);">Check Existing Voucher Balance</a>
+          <p style="margin:14px 0 0; font-size:12.5px; color:var(--icc-ink-muted); text-align:center;">
+            Checkout via WooCommerce &amp; Square · <a href="https://intercomedydublin.com/gift-card-balance/" target="_blank" rel="noopener" style="color:var(--icc-navy); font-weight:700;">Check Existing Balance</a>
           </p>
         </div>
       </div>
     </section>
+
   </main>
 
-  <!-- ================= PAGE 7: FIND US & CONTACT ================= -->
+  <!-- ================= 7. FIND US & FAQ ================= -->
   <main id="page-findus" class="icc-page-view">
-    <section class="icc-subhero" style="min-height:310px;">
-      <img class="icc-subhero__img"
-           src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-01-scaled.jpg"
-           alt="Inside The International Bar Comedy Room, Dublin 2" />
-      <div class="icc-subhero__vignette"></div>
-      <div class="icc-subhero__inner">
-        <p class="icc-hero__loc">Just off Grafton Street • Dublin City Centre</p>
-        <h1>Find Us &amp; Contact</h1>
-        <p>Upstairs and Basement at The International Bar, 23 Wicklow Street, Dublin 2 (D02 VH92).</p>
-      </div>
-    </section>
 
-    <section class="icc-editorial" style="padding-bottom:28px;">
-      <div class="icc-wrap icc-map-split">
-        <div class="icc-map-frame">
-          <iframe
-            title="Map of The International Bar, 23 Wicklow Street, Dublin 2"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=-6.2665%2C53.3414%2C-6.2585%2C53.3450&amp;layer=mapnik&amp;marker=53.34317%2C-6.26249"
-            loading="lazy">
-          </iframe>
-        </div>
-
-        <div class="icc-voucher-card" style="display:flex; flex-direction:column; justify-content:center;">
-          <p class="icc-hero__loc" style="margin-bottom:6px;">Venue Address</p>
-          <h2 style="font-family:var(--icc-serif); font-size:1.7rem; margin:0 0 12px;">The International Bar</h2>
-          <p style="margin:0 0 14px; color:#d4d4d8; font-size:15px;">
-            23 Wicklow Street, Dublin 2, D02 VH92<br>
-            <span style="color:var(--icc-muted); font-size:13.5px;">2 minutes off Grafton Street, between Clarendon St &amp; South William St.</span>
-          </p>
-
-          <ul class="icc-times-list" style="margin-top:8px;">
-            <li><strong>Luas Green Line</strong><span>St. Stephen’s Green or Dawson (4 min walk)</span></li>
-            <li><strong>DART</strong><span>Tara Street Station (8 min walk)</span></li>
-            <li><strong>Accessibility</strong><span>Historic building — upstairs room is stairs only</span></li>
-          </ul>
-
-          <a class="icc-btn-ticket" href="https://maps.google.com/?q=The+International+Bar,+23+Wicklow+Street,+Dublin+2" target="_blank" rel="noopener">
-            Open in Google Maps →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="icc-posters-section">
+    <section class="icc-masthead-paper">
       <div class="icc-wrap">
-        <div class="icc-posters-head">
-          <h2>Contact Each Club Directly</h2>
-          <span style="font-size:13px; color:var(--icc-muted);">Please try to avoid ringing the bar for comedy ticket enquiries.</span>
+        <p style="font-size:12px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--icc-crimson); margin-bottom:8px;">Just off Grafton Street, Dublin 2</p>
+        <h1>Find Us &amp; Contact.</h1>
+        <p>
+          The International Bar, 23 Wicklow Street, Dublin 2 (D02 VH92). Please try to avoid ringing the bar for comedy ticket enquiries and email the relevant club directly below.
+        </p>
+      </div>
+    </section>
+
+    <section class="icc-paper-band" style="padding: 36px 0 56px;">
+      <div class="icc-wrap">
+        <div class="icc-map-grid">
+          <div class="icc-map-box">
+            <iframe
+              title="Map of The International Bar, 23 Wicklow Street, Dublin 2"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-6.2665%2C53.3414%2C-6.2585%2C53.3450&amp;layer=mapnik&amp;marker=53.34317%2C-6.26249"
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <div class="icc-voucher-panel" style="display:flex; flex-direction:column; justify-content:center;">
+            <h2 style="font-family:var(--icc-serif); font-size:1.7rem; margin:0 0 8px;">The International Bar</h2>
+            <p style="margin:0 0 12px; font-size:14.5px;">23 Wicklow Street, Dublin 2, D02 VH92</p>
+            <ul class="icc-ledger" style="margin:10px 0 22px;">
+              <li><strong>Luas Green Line</strong><span>St. Stephen’s Green / Dawson (4 min walk)</span></li>
+              <li><strong>DART</strong><span>Tara Street Station (8 min walk)</span></li>
+              <li><strong>Accessibility</strong><span>Historic building, stairs only</span></li>
+            </ul>
+            <a class="icc-btn-navy" href="https://maps.google.com/?q=The+International+Bar,+23+Wicklow+Street,+Dublin+2" target="_blank" rel="noopener">
+              Open in Google Maps
+            </a>
+          </div>
         </div>
 
-        <div class="icc-contact-grid">
-          <div class="icc-contact-card">
-            <h3>The International Comedy Club</h3>
-            <span class="icc-contact-days">Thursdays, Fridays &amp; Saturdays</span>
-            <a href="mailto:mail@intercomedydublin.com">mail@intercomedydublin.com</a>
+        <!-- CLEAN HAIRLINE CLUB EMAIL DIRECTORY -->
+        <div style="margin-top:44px;">
+          <h2 style="font-family:var(--icc-serif); font-size:1.85rem; margin:0 0 8px;">Direct club enquiries.</h2>
+          <ul class="icc-ledger">
+            <li><strong>The International Comedy Club (Thurs / Fri / Sat)</strong><span><a href="mailto:mail@intercomedydublin.com" style="color:var(--icc-crimson); font-weight:700;">mail@intercomedydublin.com</a></span></li>
+            <li><strong>The Comedy Cellar (Wednesdays)</strong><span><a href="mailto:comedycellardublin@gmail.com" style="color:var(--icc-crimson); font-weight:700;">comedycellardublin@gmail.com</a></span></li>
+            <li><strong>The Dublin Comedy Improv (Sundays)</strong><span><a href="mailto:thedublinimprov@gmail.com" style="color:var(--icc-crimson); font-weight:700;">thedublinimprov@gmail.com</a></span></li>
+            <li><strong>Cheeky Monkey Open Mic (Mondays)</strong><span><a href="mailto:cheekymonkeycomedyclub@gmail.com" style="color:var(--icc-crimson); font-weight:700;">cheekymonkeycomedyclub@gmail.com</a></span></li>
+            <li><strong>The Underground Comedy Club (Saturdays Basement)</strong><span><a href="mailto:undergroundcomedydublin@gmail.com" style="color:var(--icc-crimson); font-weight:700;">undergroundcomedydublin@gmail.com</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMEDY CARNIVAL STYLE OPEN FAQ WITH TILTED B&W STAGE PHOTO -->
+    <section class="icc-brick-band icc-editorial-band">
+      <div class="icc-wrap">
+        <div class="icc-print-split">
+          <div class="icc-tilted-photo">
+            <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/International_Finals-46-scaled.jpg"
+                 alt="Comedian on stage at The International Comedy Club" />
           </div>
-          <div class="icc-contact-card">
-            <h3>The Comedy Cellar</h3>
-            <span class="icc-contact-days">Wednesdays (Upstairs)</span>
-            <a href="mailto:comedycellardublin@gmail.com">comedycellardublin@gmail.com</a>
-          </div>
-          <div class="icc-contact-card">
-            <h3>The Dublin Comedy Improv</h3>
-            <span class="icc-contact-days">Sundays (Upstairs)</span>
-            <a href="mailto:thedublinimprov@gmail.com">thedublinimprov@gmail.com</a>
-          </div>
-          <div class="icc-contact-card">
-            <h3>Cheeky Monkey Open Mic</h3>
-            <span class="icc-contact-days">Mondays (Downstairs • Free)</span>
-            <a href="mailto:cheekymonkeycomedyclub@gmail.com">cheekymonkeycomedyclub@gmail.com</a>
-          </div>
-          <div class="icc-contact-card">
-            <h3>The Underground Comedy Club</h3>
-            <span class="icc-contact-days">Saturdays &amp; Selected Fridays (Basement)</span>
-            <a href="mailto:undergroundcomedydublin@gmail.com">undergroundcomedydublin@gmail.com</a>
+          <div class="icc-faq-block">
+            <h2 style="font-family:var(--icc-serif); font-size:clamp(1.8rem,3.4vw,2.5rem); margin:0 0 20px;">Before you arrive.</h2>
+            <h3>Are seats reserved when I buy a ticket?</h3>
+            <p>All seating is unreserved. Doors open 30 minutes before each show, so arriving at doors is the best way to sit together with friends.</p>
+
+            <h3>What is the age limit and group policy?</h3>
+            <p>Every show is strictly 18+. Stag and hen parties, or large celebratory groups wearing fancy dress or matching t-shirts, are not permitted.</p>
+
+            <h3>Can I buy tickets at the door?</h3>
+            <p>Friday and Saturday shows routinely sell out in advance, so booking online is strongly advised. Limited door tickets are sometimes available on Thursdays, Sundays and Wednesdays.</p>
+
+            <h3>Is the venue wheelchair accessible?</h3>
+            <p>Because The International Bar is a historic Victorian building, both the upstairs showroom and the basement room are accessible by stairs only.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="icc-editorial">
-      <div class="icc-wrap--narrow">
-        <h2 style="font-family:var(--icc-serif); font-size:clamp(1.6rem,3vw,2.2rem); margin:0 0 18px;">Before You Arrive (FAQ)</h2>
-        <div class="icc-faq-list">
-          <details class="icc-faq-item" open>
-            <summary>Are seats reserved when I buy a ticket?</summary>
-            <p>No—all seating is unreserved. Doors open 30 minutes before each show, so we recommend arriving when doors open if you want to sit together with friends.</p>
-          </details>
-          <details class="icc-faq-item">
-            <summary>What is the age limit and group policy?</summary>
-            <p>All shows are strictly 18+ only. Stag and hen parties, or similar large celebratory groups wearing fancy dress or matching t-shirts, are not permitted.</p>
-          </details>
-          <details class="icc-faq-item">
-            <summary>Can I buy tickets at the door?</summary>
-            <p>Friday and Saturday shows regularly sell out in advance, so we strongly recommend booking online via Eventbrite. Limited door tickets are sometimes available on Thursdays, Sundays, and Wednesdays.</p>
-          </details>
-          <details class="icc-faq-item">
-            <summary>Is the venue wheelchair accessible?</summary>
-            <p>Due to the historic Victorian layout of The International Bar, both the upstairs showroom and the basement showroom are accessible via stairs only.</p>
-          </details>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- COMEDY CARNIVAL STYLE FOOTER -->
   <footer class="icc-footer">
-    <div class="icc-wrap">
-      <div class="icc-footer__grid">
-        <div>
-          <h4>The International Comedy Club</h4>
-          <p style="margin:0 0 8px;">Upstairs &amp; Basement, The International Bar<br>23 Wicklow Street, Dublin 2</p>
-          <p style="margin:0; font-size:12.5px;">Strictly 18+ • Unreserved seating • No stag or hen parties</p>
+    <div class="icc-footer__top">
+      <div class="icc-wrap icc-footer__top-inner">
+        <div class="icc-footer__brand">
+          <img src="https://intercomedydublin.com/wp-content/uploads/2023/01/InternationalComedyClub-NEW.png" alt="Logo" />
+          <p>The International Comedy Club Dublin. 23 Wicklow Street, Dublin 2.</p>
         </div>
-        <div>
-          <h4>Weekly Clubs</h4>
-          <ul>
-            <li><a href="#weekend" onclick="switchPage('weekend'); return false;">Thurs / Fri / Sat Showcase</a></li>
-            <li><a href="#sunday" onclick="switchPage('sunwed','sunday'); return false;">Sundays — Dublin Comedy Improv</a></li>
-            <li><a href="#monday" onclick="switchPage('sunwed','monday'); return false;">Mondays — Cheeky Monkey (Free)</a></li>
-            <li><a href="#wednesday" onclick="switchPage('sunwed','wednesday'); return false;">Wednesdays — The Comedy Cellar</a></li>
-            <li><a href="#underground" onclick="switchPage('underground'); return false;">Saturdays — Underground Basement</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Enquiries &amp; Booking</h4>
-          <ul>
-            <li><a href="#tickets" onclick="switchPage('tickets'); return false;">All Tickets &amp; Schedule</a></li>
-            <li><a href="#vouchers" onclick="switchPage('vouchers'); return false;">Gift Vouchers (€35–€150)</a></li>
-            <li><a href="#findus" onclick="switchPage('findus'); return false;">Find Us &amp; Club Emails</a></li>
-            <li><a href="mailto:mail@intercomedydublin.com">mail@intercomedydublin.com</a></li>
-          </ul>
+        <div class="icc-socials">
+          <a class="icc-icon-circle" href="https://www.instagram.com/thesimonokeeffe/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a class="icc-icon-circle" href="https://www.facebook.com/TheInternationalComedyClubDublin/" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          <a class="icc-icon-circle" href="https://www.tiktok.com/@thesimonokeeffe" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+          <a class="icc-icon-circle" href="https://www.youtube.com/@simonokeeffecomedy" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
         </div>
       </div>
-      <div class="icc-footer__bottom">
-        <span>© The International Comedy Club Dublin</span>
-        <span>Please avoid ringing the bar for ticket enquiries.</span>
+    </div>
+
+    <div class="icc-wrap icc-footer__main">
+      <div class="icc-footer__venue">
+        <h4>The International Bar</h4>
+        <p style="margin:0 0 12px; color:#d4d4d8;">
+          23 Wicklow Street, Dublin 2, D02 VH92<br>
+          Doors open 30 mins before every show.
+        </p>
+        <p style="margin:0; font-size:12.5px;">Strictly 18+. Unreserved seating. No stag or hen parties.</p>
       </div>
+
+      <div class="icc-footer__col">
+        <h4>Information</h4>
+        <ul>
+          <li><button onclick="switchPage('tickets')">Box Office &amp; Tickets</button></li>
+          <li><button onclick="switchPage('vouchers')">Gift Vouchers</button></li>
+          <li><button onclick="switchPage('findus')">Venue Map &amp; FAQs</button></li>
+          <li><a href="mailto:mail@intercomedydublin.com">Email Enquiries</a></li>
+        </ul>
+      </div>
+
+      <div class="icc-footer__col">
+        <h4>Comedy Nights</h4>
+        <ul>
+          <li><button onclick="switchPage('weekend')">Thursday Night Comedy</button></li>
+          <li><button onclick="switchPage('weekend')">Friday &amp; Saturday Shows</button></li>
+          <li><button onclick="switchPage('sunwed','sunday')">Sunday Improv</button></li>
+          <li><button onclick="switchPage('sunwed','monday')">Monday Open Mic (Free)</button></li>
+          <li><button onclick="switchPage('sunwed','wednesday')">Wednesday Comedy Cellar</button></li>
+        </ul>
+      </div>
+
+      <div class="icc-footer__col">
+        <h4>Basement</h4>
+        <ul>
+          <li><button onclick="switchPage('underground')">Underground Comedy Club</button></li>
+          <li><a href="https://www.eventbrite.ie/e/underground-comedy-club-tickets-1095195442049" target="_blank" rel="noopener">Book €10 Saturday Tickets</a></li>
+          <li><a href="mailto:undergroundcomedydublin@gmail.com">undergroundcomedydublin@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="icc-wrap icc-footer__bottom">
+      <span>© The International Comedy Club Dublin</span>
+      <span>Please avoid ringing the bar for ticket enquiries.</span>
     </div>
   </footer>
 
   <script>
     var VALID_PAGES = ['home', 'weekend', 'sunwed', 'underground', 'tickets', 'vouchers', 'findus'];
+    var PAPER_HEADER_PAGES = ['sunwed', 'tickets', 'vouchers', 'findus'];
+
+    function updateNavStyle(page) {
+      var nav = document.getElementById('icc-nav');
+      var needsSolid = PAPER_HEADER_PAGES.indexOf(page) !== -1;
+      nav.classList.toggle('is-solid', needsSolid);
+      nav.classList.toggle('is-scrolled', window.scrollY > 36);
+    }
 
     window.addEventListener('scroll', function () {
       document.getElementById('icc-nav').classList.toggle('is-scrolled', window.scrollY > 36);
@@ -1032,6 +973,7 @@
       document.querySelectorAll('.icc-nav__links [data-nav]').forEach(function (btn) {
         btn.classList.toggle('is-current', btn.getAttribute('data-nav') === page);
       });
+      updateNavStyle(page);
       if (history.replaceState) {
         history.replaceState(null, '', '#' + (anchor || page));
       }
@@ -1056,13 +998,13 @@
     }
     setInterval(function () { iccSetSlide(idx + 1); }, 6500);
 
-    // Live day-group filter on Home Shows Grid
-    document.querySelectorAll('.icc-filter-btn').forEach(function (btn) {
+    // Filter white ticket cards on Home
+    document.querySelectorAll('.icc-tab-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var f = btn.getAttribute('data-filter');
-        document.querySelectorAll('.icc-filter-btn').forEach(function (b) { b.classList.remove('is-active'); });
+        document.querySelectorAll('.icc-tab-btn').forEach(function (b) { b.classList.remove('is-active'); });
         btn.classList.add('is-active');
-        document.querySelectorAll('.icc-soho-card').forEach(function (card) {
+        document.querySelectorAll('.icc-ticket-card').forEach(function (card) {
           var match = (f === 'all') || (card.getAttribute('data-group') === f);
           card.classList.toggle('is-hidden', !match);
         });
@@ -1075,14 +1017,14 @@
         document.querySelectorAll('#icc-voucher-amounts .icc-amount-btn').forEach(function (b) { b.classList.remove('is-selected'); });
         btn.classList.add('is-selected');
         var val = btn.getAttribute('data-val');
-        document.getElementById('icc-voucher-cta').textContent = 'Buy €' + val + ' Gift Voucher →';
+        document.getElementById('icc-voucher-cta').textContent = 'Buy €' + val + ' Gift Voucher';
       });
     });
 
-    // Load initial hash if bookmarked
     (function () {
       var hash = window.location.hash.replace('#', '');
       if (VALID_PAGES.indexOf(hash) !== -1) switchPage(hash);
+      else updateNavStyle('home');
     })();
   </script>
 </body>
