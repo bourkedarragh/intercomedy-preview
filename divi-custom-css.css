@@ -660,7 +660,6 @@ html, body, #page-container, #main-content {
   letter-spacing: 0.11em;
   text-transform: uppercase;
   padding: 7px 14px;
-  transform: translateY(50%);
   z-index: 2;
 }
 
