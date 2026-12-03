@@ -1,40 +1,39 @@
 /* ==========================================================================
    THE INTERNATIONAL COMEDY CLUB DUBLIN (intercomedydublin.com)
-   WordPress + Divi v4.27+ Modernisation Stylesheet (v3 — Theatre & Print Craft)
-   Inspired by Comedy Carnival (white ticket cards, subtle dark brick, tilted B&W
-   prints, offset double-border buttons) + Soho Comedy Factory (bold show grid).
+   WordPress + Divi v4.27+ Modernisation Stylesheet (v2 — Editorial Club Theme)
    Paste into: WordPress Admin -> Divi -> Theme Options -> Custom CSS
    ========================================================================== */
 
 :root {
-  --icc-black: #0a0a0c;
-  --icc-charcoal: #131316;
-  --icc-navy: #0c233a;
-  --icc-navy-hover: #143658;
-  --icc-crimson: #b02a1e;
-  --icc-crimson-hover: #cc3325;
+  --icc-black: #09090b;
+  --icc-surface: #111115;
+  --icc-card: #151824;
+  --icc-card-top: #1c2033;
   --icc-yellow: #f2c922;
-  --icc-cream: #f5f1e8;
+  --icc-yellow-hover: #ffd83d;
+  --icc-red: #b51d24;
   --icc-white: #ffffff;
-  --icc-ink-dark: #141417;
-  --icc-ink-muted: #52525b;
-  --icc-light-muted: #b4b4bc;
-  --icc-line-dark: rgba(255, 255, 255, 0.14);
-  --icc-line-light: rgba(20, 20, 23, 0.14);
+  --icc-ink: #f4f4f5;
+  --icc-muted: #a1a1aa;
+  --icc-line: rgba(255, 255, 255, 0.11);
   --icc-serif: 'Gelasio', Georgia, serif;
-  --icc-display: 'Oswald', sans-serif;
-  --icc-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --icc-display: 'Oswald', 'Fjalla One', sans-serif;
+  --icc-sans: 'Plus Jakarta Sans', 'Open Sans', -apple-system, sans-serif;
 }
 
 /* --------------------------------------------------------------------------
-   1. DIVI LEGACY LAYOUT & BREAKPOINT REPAIR
+   1. DIVI LEGACY LAYOUT & BREAKPOINT REPAIR (980px / 767px fixes)
    -------------------------------------------------------------------------- */
-html, body, #page-container, #main-content {
+html,
+body,
+#page-container,
+#main-content {
   overflow-x: hidden !important;
   background-color: var(--icc-black) !important;
-  color: var(--icc-white);
+  color: var(--icc-ink);
 }
 
+/* Kill negative horizontal margins that cause horizontal scroll on phones */
 .et_pb_section {
   margin-left: 0 !important;
   margin-right: 0 !important;
@@ -42,6 +41,7 @@ html, body, #page-container, #main-content {
   padding-bottom: 0 !important;
 }
 
+/* Collapse empty Divi spacer rows & empty columns */
 .et_pb_row:has(.et_pb_column_empty:only-child),
 .home .et_pb_row_2,
 .et_pb_column_empty {
@@ -51,6 +51,7 @@ html, body, #page-container, #main-content {
   min-height: 0 !important;
 }
 
+/* Fix 20vw tablet bottom gap bug on Home & Underground */
 @media (max-width: 980px) {
   .home .et_pb_section_0,
   .page-id-15109 .et_pb_section_0 {
@@ -59,6 +60,7 @@ html, body, #page-container, #main-content {
   }
 }
 
+/* Fix specific inner-page Divi bugs */
 .home .et_pb_text_2 { width: 100% !important; max-width: 100% !important; }
 .home .et_pb_image_1, .page-id-15109 .et_pb_image_0 { margin-right: 0 !important; }
 .home .et_pb_button_0_wrapper a.et_pb_button_0 { transform: none !important; }
@@ -66,18 +68,28 @@ html, body, #page-container, #main-content {
 .page-id-248 .et_pb_row_inner_1 { margin-top: 16px !important; width: 100% !important; }
 .et_pb_image_wrap img[src=""], .et_pb_gallery_image img[src=""] { display: none !important; }
 
+/* Full-bleed Divi wrapper support when pasted into a Divi Code Module */
+.icc-fullbleed-row {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
 /* --------------------------------------------------------------------------
-   2. BASE & SURFACES (Subtle Dark Brick + Warm Editorial Cream)
+   2. CORE TYPOGRAPHY & CONTAINER
    -------------------------------------------------------------------------- */
 .icc-site {
   font-family: var(--icc-sans);
   background: var(--icc-black);
-  color: var(--icc-white);
-  line-height: 1.58;
+  color: var(--icc-ink);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
-.icc-site *, .icc-site *::before, .icc-site *::after {
+.icc-site *,
+.icc-site *::before,
+.icc-site *::after {
   box-sizing: border-box;
 }
 
@@ -87,155 +99,17 @@ html, body, #page-container, #main-content {
 }
 
 .icc-wrap {
-  width: min(1180px, 90%);
+  width: min(1160px, 90%);
   margin-inline: auto;
 }
 
 .icc-wrap--narrow {
-  width: min(980px, 90%);
+  width: min(920px, 90%);
   margin-inline: auto;
 }
 
-/* Signature subtle dark brick backdrop (honours the club's brick heritage like Comedy Carnival) */
-.icc-brick-band {
-  position: relative;
-  background-color: #0d0d10;
-  background-image:
-    linear-gradient(rgba(10, 10, 12, 0.89), rgba(10, 10, 12, 0.92)),
-    url('https://intercomedydublin.com/wp-content/uploads/2022/11/02-1740-Swedish-brick-wall.webp');
-  background-size: 680px auto;
-  background-repeat: repeat;
-}
-
-/* Warm Cream Editorial Paper surface (breaks dark-mode monotony) */
-.icc-paper-band {
-  background-color: var(--icc-cream);
-  color: var(--icc-ink-dark);
-}
-
-.icc-paper-band h1,
-.icc-paper-band h2,
-.icc-paper-band h3 {
-  color: var(--icc-ink-dark);
-}
-
-.icc-paper-band p {
-  color: #36363c;
-}
-
 /* --------------------------------------------------------------------------
-   3. BUTTONS — COMEDY CARNIVAL OFFSET DOUBLE-BORDER & PRINT TICKET BUTTONS
-   -------------------------------------------------------------------------- */
-.icc-btn-offset {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 13px 26px;
-  background: var(--icc-crimson);
-  color: #fff !important;
-  text-decoration: none;
-  font-family: var(--icc-sans);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  border: none;
-  cursor: pointer;
-  z-index: 1;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.icc-btn-offset::after {
-  content: "";
-  position: absolute;
-  inset: -4px 4px 4px -4px;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  pointer-events: none;
-  transition: transform 0.2s ease;
-}
-
-.icc-btn-offset:hover {
-  background: var(--icc-crimson-hover);
-}
-
-.icc-btn-offset:hover::after {
-  transform: translate(4px, 4px);
-}
-
-.icc-paper-band .icc-btn-offset::after {
-  border-color: var(--icc-ink-dark);
-}
-
-.icc-btn-navy {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 18px;
-  background: var(--icc-navy);
-  color: #fff !important;
-  text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border: 1.5px solid var(--icc-navy);
-  cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
-}
-
-.icc-btn-navy:hover {
-  background: var(--icc-navy-hover);
-  border-color: var(--icc-navy-hover);
-}
-
-.icc-btn-line {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 18px;
-  background: transparent;
-  color: var(--icc-navy) !important;
-  text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border: 1.5px solid var(--icc-navy);
-  cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease;
-}
-
-.icc-btn-line:hover {
-  background: var(--icc-navy);
-  color: #fff !important;
-}
-
-.icc-btn-line-light {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 22px;
-  background: transparent;
-  color: #fff !important;
-  text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  border: 1.5px solid rgba(255, 255, 255, 0.72);
-  cursor: pointer;
-  transition: border-color 0.18s ease, color 0.18s ease;
-}
-
-.icc-btn-line-light:hover {
-  border-color: var(--icc-yellow);
-  color: var(--icc-yellow) !important;
-}
-
-/* --------------------------------------------------------------------------
-   4. HEADER NAVIGATION (Minimal Comedy Carnival style)
+   3. TRANSPARENT OVERLAID NAVIGATION (Comedy Carnival / Soho style)
    -------------------------------------------------------------------------- */
 .icc-nav {
   position: fixed;
@@ -243,17 +117,17 @@ html, body, #page-container, #main-content {
   left: 0;
   right: 0;
   z-index: 900;
+  transition: background-color 0.25s ease, border-color 0.25s ease, padding 0.25s ease;
   padding: 16px 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0) 100%);
   border-bottom: 1px solid transparent;
-  transition: background-color 0.25s ease, padding 0.25s ease, border-color 0.25s ease;
 }
 
-.icc-nav.is-scrolled,
-.icc-nav.is-solid {
-  background: rgba(10, 10, 12, 0.97);
+.icc-nav.is-scrolled {
+  background: rgba(9, 9, 11, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--icc-line);
   padding: 10px 0;
-  border-bottom-color: var(--icc-line-dark);
 }
 
 .icc-nav__inner {
@@ -262,7 +136,7 @@ html, body, #page-container, #main-content {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
 }
 
 .icc-nav__logo {
@@ -275,168 +149,192 @@ html, body, #page-container, #main-content {
 }
 
 .icc-nav__logo img {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
 }
 
-.icc-nav__brand {
-  font-family: var(--icc-display);
-  font-size: 17px;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+.icc-nav__wordmark {
+  display: flex;
+  flex-direction: column;
   line-height: 1.05;
 }
 
-.icc-nav__brand small {
-  display: block;
-  font-family: var(--icc-sans);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: var(--icc-yellow);
-  font-weight: 700;
-  margin-top: 2px;
+.icc-nav__wordmark strong {
+  font-family: var(--icc-display);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.icc-nav__wordmark span {
+  font-size: 11px;
+  color: var(--icc-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .icc-nav__links {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.4vw, 34px);
+  gap: clamp(16px, 2.2vw, 32px);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+.icc-nav__links a,
 .icc-nav__links button {
   background: none;
   border: none;
   padding: 6px 0;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
   font-family: var(--icc-sans);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
+  position: relative;
   white-space: nowrap;
-  border-bottom: 2px solid transparent;
-  transition: color 0.18s ease, border-color 0.18s ease;
+  transition: color 0.2s ease;
 }
 
+.icc-nav__links a::after,
+.icc-nav__links button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--icc-yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease;
+}
+
+.icc-nav__links a:hover,
 .icc-nav__links button:hover,
-.icc-nav__links button.is-current {
-  color: #fff;
-  border-bottom-color: var(--icc-yellow);
+.icc-nav__links .is-current {
+  color: #ffffff;
 }
 
-.icc-nav__right {
+.icc-nav__links a:hover::after,
+.icc-nav__links button:hover::after,
+.icc-nav__links .is-current::after {
+  transform: scaleX(1);
+}
+
+.icc-nav__actions {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
-/* Circular icon buttons matching Comedy Carnival top-right */
-.icc-icon-circle {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.78);
-  background: rgba(0, 0, 0, 0.35);
-  color: #fff;
+.icc-nav__cta {
   display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border: 1.5px solid #fff;
+  border-radius: 4px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.icc-nav__cta:hover {
+  background: var(--icc-yellow);
+  border-color: var(--icc-yellow);
+  color: #09090b;
+}
+
+/* Mobile Menu Toggle (Circular icon like Comedy Carnival) */
+.icc-burger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  text-decoration: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  padding: 0;
 }
 
-.icc-icon-circle:hover {
-  background: var(--icc-yellow);
-  border-color: var(--icc-yellow);
-  color: var(--icc-ink-dark);
-}
-
-.icc-nav__ticket-btn {
-  padding: 9px 18px;
-  background: var(--icc-yellow);
-  color: var(--icc-ink-dark);
-  border: none;
-  font-family: var(--icc-sans);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.18s ease;
-}
-
-.icc-nav__ticket-btn:hover {
-  background: #ffd73b;
-}
-
-.icc-burger {
-  display: none;
-}
-
-.icc-drawer {
+.icc-mobile-drawer {
   position: fixed;
   inset: 0;
-  z-index: 980;
-  background: #0a0a0c;
+  z-index: 950;
+  background: rgba(9, 9, 11, 0.98);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 36px 28px;
+  padding: 32px 28px;
+  gap: 8px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.22s ease;
 }
 
-.icc-drawer.is-open {
+.icc-mobile-drawer.is-open {
   opacity: 1;
   pointer-events: auto;
 }
 
-.icc-drawer__close {
+.icc-mobile-drawer__close {
   position: absolute;
   top: 18px;
   right: 20px;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  background: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
   color: #fff;
   font-size: 22px;
   cursor: pointer;
 }
 
-.icc-drawer button {
+.icc-mobile-drawer a,
+.icc-mobile-drawer button {
   background: none;
   border: none;
-  border-bottom: 1px solid var(--icc-line-dark);
   text-align: left;
   color: #fff;
+  text-decoration: none;
   font-family: var(--icc-serif);
-  font-size: 27px;
-  padding: 12px 0;
+  font-size: 28px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--icc-line);
   cursor: pointer;
 }
 
-.icc-drawer button:hover {
+.icc-mobile-drawer a:hover,
+.icc-mobile-drawer button:hover {
   color: var(--icc-yellow);
 }
 
 /* --------------------------------------------------------------------------
-   5. FULL-BLEED EDITORIAL HERO (Pure photography, minimal chrome)
+   4. FULL-BLEED PHOTOGRAPHIC HERO (Unburied stage photography!)
    -------------------------------------------------------------------------- */
 .icc-hero {
   position: relative;
   height: 92vh;
-  min-height: 560px;
+  min-height: 580px;
   max-height: 860px;
+  width: 100%;
   overflow: hidden;
   background: #000;
   display: flex;
@@ -447,7 +345,7 @@ html, body, #page-container, #main-content {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 0.75s ease;
+  transition: opacity 0.7s ease;
 }
 
 .icc-hero__slide.is-active {
@@ -461,83 +359,143 @@ html, body, #page-container, #main-content {
   object-position: center 22%;
 }
 
+/* Light vignette ONLY at top (for nav) and bottom (for caption) — keeps center bright & crisp */
 .icc-hero__vignette {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.05) 38%, rgba(0, 0, 0, 0.32) 66%, rgba(10, 10, 12, 0.92) 100%),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.0) 58%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.08) 38%, rgba(0, 0, 0, 0.25) 62%, rgba(9, 9, 11, 0.94) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.0) 55%);
   z-index: 2;
 }
 
-.icc-hero__inner {
+.icc-hero__content {
   position: relative;
   z-index: 3;
   width: min(1240px, 92%);
   margin-inline: auto;
-  padding-bottom: clamp(38px, 6vh, 64px);
+  padding-bottom: clamp(36px, 6vh, 64px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
 }
 
-.icc-hero__kicker {
+.icc-hero__copy {
+  max-width: 640px;
+}
+
+.icc-hero__loc {
+  color: var(--icc-yellow);
   font-size: 12.5px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--icc-yellow);
   margin: 0 0 10px;
 }
 
 .icc-hero__title {
   font-family: var(--icc-serif);
-  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-size: clamp(2.5rem, 5.8vw, 4.75rem);
   font-weight: 700;
-  line-height: 1.02;
-  color: #fff;
-  margin: 0 0 16px;
-  max-width: 14ch;
-  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
+  line-height: 1.03;
+  color: #ffffff;
+  margin: 0 0 14px;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
 }
 
 .icc-hero__lead {
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
-  color: rgba(255, 255, 255, 0.9);
-  max-width: 46ch;
-  margin: 0 0 26px;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 24px;
+  max-width: 50ch;
 }
 
-.icc-hero__cta-bar {
-  display: flex;
-  flex-wrap: wrap;
+.icc-hero__btn {
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  padding: 13px 26px;
+  background: var(--icc-yellow);
+  color: #09090b;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-/* Bottom bar inside hero: subtle rating left, centered slide dots (Comedy Carnival exact) */
-.icc-hero__foot {
-  margin-top: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+.icc-hero__btn:hover {
+  background: var(--icc-yellow-hover);
+  transform: translateY(-1px);
 }
 
-.icc-hero__proof {
-  display: flex;
+.icc-hero__btn-ghost {
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
+  padding: 13px 22px;
+  margin-left: 10px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.icc-hero__btn-ghost:hover {
+  border-color: var(--icc-yellow);
+  color: var(--icc-yellow);
+  background: rgba(0, 0, 0, 0.72);
+}
+
+/* Bottom-right minimal rating block + slide dots (Comedy Carnival / Soho style) */
+.icc-hero__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.icc-rating-box {
+  background: rgba(14, 14, 18, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 12px 16px;
+  text-align: right;
+}
+
+.icc-rating-box__stars {
+  color: var(--icc-yellow);
+  font-size: 15px;
+  letter-spacing: 2px;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.icc-rating-box__text {
   font-size: 12px;
   color: rgba(255, 255, 255, 0.85);
+  margin: 0;
 }
 
-.icc-hero__stars {
-  color: var(--icc-yellow);
-  letter-spacing: 2px;
-  font-size: 14px;
+.icc-rating-box__sub {
+  font-size: 11px;
+  color: var(--icc-muted);
 }
 
 .icc-hero__dots {
   display: flex;
-  gap: 9px;
+  gap: 8px;
 }
 
 .icc-hero__dot {
@@ -548,6 +506,7 @@ html, body, #page-container, #main-content {
   background: transparent;
   padding: 0;
   cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .icc-hero__dot.is-active {
@@ -556,1017 +515,1250 @@ html, body, #page-container, #main-content {
 }
 
 /* --------------------------------------------------------------------------
-   6. WHITE PRINTED-TICKET SHOW CARDS ON SUBTLE DARK BRICK (Comedy Carnival!)
+   5. PRESS / CREDIBILITY RIBBON (Tight, zero dead gap)
    -------------------------------------------------------------------------- */
-.icc-shows-band {
-  padding: clamp(44px, 6vw, 72px) 0;
+.icc-press-bar {
+  background: #0e0e12;
+  border-top: 1px solid var(--icc-line);
+  border-bottom: 1px solid var(--icc-line);
+  padding: 16px 0;
 }
 
-.icc-shows-top {
+.icc-press-bar__inner {
+  width: min(1160px, 90%);
+  margin-inline: auto;
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 26px;
+  gap: 14px 28px;
+  font-size: 13px;
+  color: var(--icc-muted);
 }
 
-.icc-shows-top h2 {
-  font-family: var(--icc-serif);
-  font-size: clamp(2rem, 4.2vw, 3.2rem);
-  line-height: 1.08;
-  margin: 0;
+.icc-press-quote strong {
   color: #fff;
-}
-
-.icc-tab-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.icc-tab-btn {
-  padding: 9px 16px;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: rgba(255, 255, 255, 0.82);
-  font-family: var(--icc-sans);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-
-.icc-tab-btn:hover {
-  border-color: var(--icc-yellow);
-  color: #fff;
-}
-
-.icc-tab-btn.is-active {
-  background: var(--icc-yellow);
-  border-color: var(--icc-yellow);
-  color: var(--icc-ink-dark);
-}
-
-/* Crisp White Square-Cornered Show Cards */
-.icc-ticket-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 26px;
-}
-
-.icc-ticket-card {
-  background: var(--icc-white);
-  color: var(--icc-ink-dark);
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-}
-
-.icc-ticket-card.is-hidden {
-  display: none;
-}
-
-.icc-ticket-card__media {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #141417;
-}
-
-.icc-ticket-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  transition: transform 0.45s ease;
-}
-
-.icc-ticket-card:hover .icc-ticket-card__media img {
-  transform: scale(1.035);
-}
-
-/* Signature Comedy Carnival overlapping venue ribbon */
-.icc-ticket-card__ribbon {
-  position: absolute;
-  left: 22px;
-  bottom: 0;
-  background: var(--icc-crimson);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  padding: 7px 14px;
-  z-index: 2;
-}
-
-.icc-ticket-card__ribbon--navy {
-  background: var(--icc-navy);
-}
-
-.icc-ticket-card__ribbon--green {
-  background: #146c43;
-}
-
-.icc-ticket-card__stamp {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  background: var(--icc-yellow);
-  color: var(--icc-ink-dark);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 5px 10px;
-}
-
-.icc-ticket-card__body {
-  padding: 28px 24px 22px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.icc-ticket-card__title {
-  font-family: var(--icc-serif);
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-  font-weight: 700;
-  color: var(--icc-ink-dark);
-  margin: 0 0 8px;
-  line-height: 1.18;
-}
-
-.icc-ticket-card__desc {
-  font-size: 14px;
-  color: #3f3f46;
-  margin: 0 0 18px;
-  flex: 1;
-}
-
-.icc-ticket-card__meta {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--icc-line-light);
-  border-bottom: 1px solid var(--icc-line-light);
-  padding: 11px 0;
-  margin-bottom: 18px;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--icc-ink-dark);
-}
-
-.icc-ticket-card__meta span {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-inline: 8px;
-  border-right: 1px solid var(--icc-line-light);
-}
-
-.icc-ticket-card__meta span:first-child { padding-left: 0; }
-.icc-ticket-card__meta span:last-child { border-right: none; padding-right: 0; }
-
-.icc-ticket-card__meta small {
-  font-size: 10px;
   font-weight: 600;
-  color: var(--icc-ink-muted);
-  letter-spacing: 0.09em;
 }
 
-.icc-ticket-card__actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+.icc-press-quote em {
+  color: var(--icc-yellow);
+  font-style: normal;
+  font-weight: 700;
+  margin-left: 6px;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 /* --------------------------------------------------------------------------
-   7. LINEUP POSTER WALL (Warm Cream Paper Band — Uncropped 1:1 Posters!)
+   6. UPCOMING SHOWS SECTION (Soho Comedy Factory exact 2-col card grid)
    -------------------------------------------------------------------------- */
-.icc-posters-band {
-  padding: clamp(44px, 5.5vw, 68px) 0;
+.icc-shows-section {
+  position: relative;
+  padding: clamp(44px, 6vw, 72px) 0;
+  background-color: var(--icc-black);
+  overflow: hidden;
 }
 
-.icc-band-head {
+/* Subtle B&W atmospheric room background just like Soho Comedy Factory */
+.icc-shows-section__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) brightness(0.18);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.icc-shows-section > .icc-wrap--narrow {
+  position: relative;
+  z-index: 1;
+}
+
+.icc-section-head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.icc-section-head h2 {
+  font-family: var(--icc-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 6px;
+  color: #fff;
+}
+
+.icc-section-head h2 span {
+  color: var(--icc-yellow);
+}
+
+.icc-section-head p {
+  color: var(--icc-muted);
+  font-size: 14.5px;
+  margin: 0;
+}
+
+/* Soho-style horizontal day filter bar */
+.icc-day-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 auto 28px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.icc-filter-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(21, 24, 36, 0.85);
+  color: #e4e4e7;
+  font-family: var(--icc-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.icc-filter-btn:hover {
+  border-color: var(--icc-yellow);
+  color: #fff;
+}
+
+.icc-filter-btn.is-active {
+  border-color: var(--icc-yellow);
+  color: var(--icc-yellow);
+  background: rgba(242, 201, 34, 0.1);
+}
+
+/* 2-column Soho show card grid */
+.icc-soho-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.icc-soho-card {
+  background: var(--icc-card);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.icc-soho-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(242, 201, 34, 0.45);
+}
+
+.icc-soho-card.is-hidden {
+  display: none;
+}
+
+.icc-soho-card__head {
+  background: var(--icc-card-top);
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 2px solid var(--icc-yellow);
+}
+
+.icc-soho-card__day {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.icc-soho-card__tag {
+  background: var(--icc-yellow);
+  color: #09090b;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.icc-soho-card__tag--free {
+  background: #22c55e;
+  color: #052e16;
+}
+
+.icc-soho-card__photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+
+.icc-soho-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.4s ease;
+}
+
+.icc-soho-card:hover .icc-soho-card__photo img {
+  transform: scale(1.04);
+}
+
+.icc-soho-card__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.icc-soho-card__banner-title {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 2;
+  text-align: center;
+  font-family: var(--icc-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+.icc-soho-card__body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.icc-soho-card__name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.icc-soho-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--icc-muted);
+  margin-bottom: 8px;
+}
+
+.icc-soho-card__time {
+  color: var(--icc-yellow);
+  font-weight: 700;
+}
+
+.icc-soho-card__btns {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.icc-btn-ticket {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  background: var(--icc-yellow);
+  color: #09090b;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.icc-btn-ticket:hover {
+  background: var(--icc-yellow-hover);
+}
+
+.icc-btn-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.icc-btn-info:hover {
+  border-color: var(--icc-yellow);
+  color: var(--icc-yellow);
+}
+
+/* --------------------------------------------------------------------------
+   7. LINEUP POSTERS STRIP (Shows square IG posters UNCROPPED at 1:1!)
+   -------------------------------------------------------------------------- */
+.icc-posters-section {
+  padding: clamp(36px, 5vw, 56px) 0;
+  background: #0d0d11;
+  border-top: 1px solid var(--icc-line);
+  border-bottom: 1px solid var(--icc-line);
+}
+
+.icc-posters-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
-.icc-band-head h2 {
+.icc-posters-head h2 {
   font-family: var(--icc-serif);
-  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
   margin: 0;
+  color: #fff;
 }
 
-.icc-band-link {
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+.icc-posters-head a {
+  color: var(--icc-yellow);
   text-decoration: none;
-  border-bottom: 2px solid var(--icc-crimson);
-  padding-bottom: 2px;
-  color: inherit;
-  cursor: pointer;
-  background: none;
-  border-top: none;
-  border-left: none;
-  border-right: none;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
 }
 
 .icc-posters-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
-.icc-poster-item {
+.icc-poster-card {
   display: block;
   aspect-ratio: 1 / 1;
-  background: #111;
+  border-radius: 6px;
   overflow: hidden;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
-  transition: transform 0.24s ease;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #000;
+  transition: transform 0.22s ease, border-color 0.22s ease;
 }
 
-.icc-poster-item:hover {
-  transform: translateY(-4px);
+.icc-poster-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--icc-yellow);
 }
 
-.icc-poster-item img {
+.icc-poster-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
 /* --------------------------------------------------------------------------
-   8. COMEDY CARNIVAL EDITORIAL PRINT PHOTO + STORY + FRAMED PULL QUOTE
+   8. EDITORIAL VENUE & MC SPLIT (Comedy Carnival asymmetric photography)
    -------------------------------------------------------------------------- */
-.icc-editorial-band {
-  padding: clamp(48px, 6.5vw, 80px) 0;
+.icc-editorial {
+  padding: clamp(44px, 6vw, 72px) 0;
+  background: var(--icc-black);
 }
 
-.icc-print-split {
+.icc-split {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: clamp(32px, 5vw, 64px);
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(24px, 4vw, 48px);
   align-items: center;
 }
 
-.icc-print-split--flip {
-  grid-template-columns: 1.08fr 0.92fr;
+.icc-split--reverse {
+  grid-template-columns: 0.85fr 1.15fr;
 }
 
-/* Signature tilted B&W photograph with offset yellow-bordered print backing */
-.icc-tilted-photo {
-  position: relative;
-  display: block;
-  transform: rotate(-1.6deg);
-  transition: transform 0.3s ease;
-}
-
-.icc-tilted-photo:hover {
-  transform: rotate(-0.4deg);
-}
-
-.icc-tilted-photo::before {
-  content: "";
-  position: absolute;
-  inset: 10px -10px -10px 10px;
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--icc-yellow),
-    var(--icc-yellow) 6px,
-    #fff 6px,
-    #fff 12px
-  );
-  z-index: 0;
-}
-
-.icc-tilted-photo img {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  filter: grayscale(100%) contrast(1.1);
+.icc-split__media {
+  border-radius: 8px;
+  overflow: hidden;
   background: #000;
 }
 
-.icc-tilted-photo--color img {
-  filter: none;
+.icc-split__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.icc-editorial-copy h2 {
+.icc-split__copy h2 {
   font-family: var(--icc-serif);
-  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-  line-height: 1.1;
-  margin: 0 0 16px;
+  font-size: clamp(1.8rem, 3.3vw, 2.5rem);
+  line-height: 1.14;
+  margin: 0 0 14px;
+  color: #fff;
 }
 
-.icc-editorial-copy h3 {
-  font-family: var(--icc-serif);
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-  margin: 26px 0 10px;
-}
-
-.icc-editorial-copy p {
+.icc-split__copy p {
+  color: #d4d4d8;
   font-size: 15px;
   margin: 0 0 14px;
-  color: #d4d4d8;
 }
 
-.icc-paper-band .icc-editorial-copy p {
-  color: #36363c;
-}
-
-/* Clean Hairline Ledger Table (No boxes, pure print typography) */
-.icc-ledger {
+/* Clean minimal times table — NOT heavy bordered KPI cards */
+.icc-times-list {
   list-style: none;
-  margin: 18px 0 26px;
   padding: 0;
-  border-top: 1px solid var(--icc-line-dark);
+  margin: 18px 0 22px;
+  border-top: 1px solid var(--icc-line);
 }
 
-.icc-paper-band .icc-ledger {
-  border-top-color: var(--icc-line-light);
-}
-
-.icc-ledger li {
+.icc-times-list li {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 14px;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--icc-line-dark);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--icc-line);
   font-size: 14px;
 }
 
-.icc-paper-band .icc-ledger li {
-  border-bottom-color: var(--icc-line-light);
-}
-
-.icc-ledger strong {
+.icc-times-list strong {
+  color: #fff;
   font-weight: 700;
 }
 
-.icc-ledger span {
-  color: var(--icc-light-muted);
+.icc-times-list span {
+  color: var(--icc-muted);
   text-align: right;
 }
 
-.icc-paper-band .icc-ledger span {
-  color: var(--icc-ink-muted);
-}
-
-.icc-ledger b {
+.icc-times-list b {
   color: var(--icc-yellow);
   margin-left: 8px;
 }
 
-.icc-paper-band .icc-ledger b {
-  color: var(--icc-crimson);
+/* Photo Mosaic Strip (Edge-to-edge club atmosphere) */
+.icc-photo-strip {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 10px;
+  margin-top: 40px;
 }
 
-/* Giant Centered Framed Pull Quote (Comedy Carnival exact) */
-.icc-quote-frame {
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  padding: clamp(32px, 5vw, 56px) clamp(24px, 6vw, 72px);
-  text-align: center;
-  margin-top: clamp(44px, 6vw, 68px);
-}
-
-.icc-quote-frame__mark {
-  font-family: var(--icc-serif);
-  font-size: 56px;
-  line-height: 0.7;
-  color: var(--icc-yellow);
-  display: block;
-  margin-bottom: 14px;
-}
-
-.icc-quote-frame blockquote {
-  font-family: var(--icc-serif);
-  font-size: clamp(1.35rem, 2.6vw, 2.05rem);
-  line-height: 1.35;
-  color: #fff;
-  margin: 0 auto 16px;
-  max-width: 34ch;
-}
-
-.icc-quote-frame cite {
-  font-style: normal;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--icc-yellow);
-}
-
-/* Atmospheric Full-Bleed Crowd Band (Gift Vouchers / Cross-Promo) */
-.icc-crowd-band {
-  position: relative;
-  padding: clamp(52px, 7vw, 84px) 0;
+.icc-photo-strip__cell {
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #000;
+  border-radius: 6px;
+  background: #111;
 }
 
-.icc-crowd-band__bg {
-  position: absolute;
-  inset: 0;
+.icc-photo-strip__cell img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) brightness(0.28);
 }
 
-.icc-crowd-band__inner {
-  position: relative;
-  z-index: 2;
+/* Gift Voucher Strip */
+.icc-voucher-strip {
+  background: #141419;
+  border-top: 1px solid var(--icc-line);
+  border-bottom: 1px solid var(--icc-line);
+  padding: clamp(32px, 4.5vw, 48px) 0;
+}
+
+.icc-voucher-strip__inner {
+  display: grid;
+  grid-template-columns: 320px 1fr auto;
+  gap: 28px;
+  align-items: center;
+}
+
+.icc-voucher-strip__img {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.icc-voucher-strip h3 {
+  font-family: var(--icc-serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  margin: 0 0 6px;
+  color: #fff;
+}
+
+.icc-voucher-strip p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--icc-muted);
 }
 
 /* --------------------------------------------------------------------------
-   9. INNER PAGE HEADERS (Distinct Mastheads — NOT repetitive dark banners)
+   9. UNIFIED SUNDAY – WEDNESDAY PAGE (Horizontal editorial club rows)
    -------------------------------------------------------------------------- */
-.icc-masthead-paper {
-  background: var(--icc-cream);
-  color: var(--icc-ink-dark);
-  padding: 112px 0 40px;
-  border-bottom: 1px solid var(--icc-line-light);
-}
-
-.icc-masthead-paper h1 {
-  font-family: var(--icc-serif);
-  font-size: clamp(2.3rem, 5vw, 3.8rem);
-  line-height: 1.06;
-  margin: 0 0 12px;
-  color: var(--icc-ink-dark);
-}
-
-.icc-masthead-paper p {
-  font-size: 16px;
-  color: #3f3f46;
-  max-width: 58ch;
-  margin: 0;
-}
-
-.icc-masthead-dark {
+.icc-subhero {
   position: relative;
-  padding: 122px 0 48px;
+  min-height: 400px;
+  padding-top: 110px;
+  padding-bottom: 42px;
+  display: flex;
+  align-items: flex-end;
   overflow: hidden;
   background: #000;
 }
 
-.icc-masthead-dark__bg {
+.icc-subhero__img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
-  filter: brightness(0.45);
+  object-position: center 35%;
 }
 
-.icc-masthead-dark__inner {
+.icc-subhero__vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(9, 9, 11, 0.97) 100%);
+}
+
+.icc-subhero__inner {
   position: relative;
   z-index: 2;
+  width: min(1160px, 90%);
+  margin-inline: auto;
 }
 
-.icc-masthead-dark h1 {
+.icc-subhero h1 {
   font-family: var(--icc-serif);
-  font-size: clamp(2.3rem, 5vw, 3.8rem);
-  line-height: 1.06;
-  margin: 0 0 12px;
-  color: #fff;
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  margin: 0 0 10px;
+  line-height: 1.08;
 }
 
-.icc-masthead-dark p {
-  font-size: 16px;
-  color: rgba(255, 255, 255, 0.88);
-  max-width: 58ch;
-  margin: 0;
+.icc-subhero p {
+  font-size: 15.5px;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 60ch;
+  margin: 0 0 22px;
 }
 
-.icc-jump-links {
+.icc-anchor-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 22px;
 }
 
-.icc-jump-links a {
-  padding: 8px 15px;
-  border: 1.5px solid var(--icc-ink-dark);
-  color: var(--icc-ink-dark);
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  transition: all 0.16s ease;
-}
-
-.icc-jump-links a:hover {
-  background: var(--icc-navy);
-  border-color: var(--icc-navy);
+.icc-anchor-tabs a {
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: all 0.18s ease;
 }
 
-/* --------------------------------------------------------------------------
-   10. SUNDAY – WEDNESDAY PROGRAMME ROWS (Crisp White Editorial Programme)
-   -------------------------------------------------------------------------- */
-.icc-programme {
+.icc-anchor-tabs a:hover {
+  background: var(--icc-yellow);
+  border-color: var(--icc-yellow);
+  color: #09090b;
+}
+
+/* Midweek Club Horizontal Rows */
+.icc-midweek-list {
+  padding: clamp(28px, 4vw, 48px) 0 clamp(44px, 6vw, 72px);
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding: clamp(32px, 5vw, 56px) 0;
+  gap: 24px;
 }
 
-.icc-programme-card {
+.icc-club-row {
   display: grid;
   grid-template-columns: 420px 1fr;
-  background: var(--icc-white);
-  color: var(--icc-ink-dark);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
-  scroll-margin-top: 90px;
+  background: var(--icc-surface);
+  border: 1px solid var(--icc-line);
+  border-radius: 8px;
+  overflow: hidden;
+  scroll-margin-top: 88px;
 }
 
-.icc-programme-card__media {
+.icc-club-row__media {
   position: relative;
   min-height: 290px;
-  background: #141417;
+  background: #000;
   overflow: hidden;
 }
 
-.icc-programme-card__media img {
+.icc-club-row__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
 }
 
-.icc-programme-card__media--crest {
-  background: #efe9dc;
+.icc-club-row__media--crest {
+  background: #141418;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px;
+  padding: 24px;
 }
 
-.icc-programme-card__media--crest img {
-  width: 230px;
-  height: 230px;
+.icc-club-row__media--crest img {
+  width: 240px;
+  height: 240px;
   object-fit: contain;
   border-radius: 50%;
 }
 
-.icc-programme-card__day {
+.icc-club-row__day-pill {
   position: absolute;
-  top: 16px;
-  left: 0;
-  background: var(--icc-crimson);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  padding: 6px 14px;
-}
-
-.icc-programme-card__body {
-  padding: clamp(22px, 3vw, 34px);
-  display: flex;
-  flex-direction: column;
-}
-
-.icc-programme-card__body h2 {
-  font-family: var(--icc-serif);
-  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
-  margin: 0 0 10px;
-  color: var(--icc-ink-dark);
-}
-
-.icc-programme-card__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 20px;
-  padding: 10px 0;
-  margin-bottom: 14px;
-  border-top: 1px solid var(--icc-line-light);
-  border-bottom: 1px solid var(--icc-line-light);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--icc-navy);
-}
-
-.icc-programme-card__body p {
-  font-size: 14.5px;
-  color: #3f3f46;
-  margin: 0 0 18px;
-  flex: 1;
-}
-
-.icc-programme-card__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.icc-programme-card__email {
-  margin-left: auto;
-  font-size: 13px;
-  color: var(--icc-ink-muted);
-}
-
-.icc-programme-card__email a {
-  color: var(--icc-ink-dark);
-  font-weight: 600;
-}
-
-/* --------------------------------------------------------------------------
-   11. BOX OFFICE DATE LEDGER (Crisp White Rows on Dark Brick)
-   -------------------------------------------------------------------------- */
-.icc-boxoffice {
-  background: var(--icc-white);
-  color: var(--icc-ink-dark);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-}
-
-.icc-boxoffice__row {
-  display: grid;
-  grid-template-columns: 120px 1fr auto auto;
-  align-items: center;
-  gap: 20px;
-  padding: 18px 24px;
-  border-bottom: 1px solid var(--icc-line-light);
-}
-
-.icc-boxoffice__row:last-child {
-  border-bottom: none;
-}
-
-.icc-boxoffice__date {
-  border-right: 1px solid var(--icc-line-light);
-  padding-right: 16px;
-}
-
-.icc-boxoffice__date small {
-  display: block;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--icc-crimson);
-}
-
-.icc-boxoffice__date strong {
-  font-family: var(--icc-serif);
-  font-size: 20px;
-  color: var(--icc-ink-dark);
-}
-
-.icc-boxoffice__info h4 {
-  font-family: var(--icc-serif);
-  font-size: 17px;
-  margin: 0 0 3px;
-  color: var(--icc-ink-dark);
-}
-
-.icc-boxoffice__info p {
-  font-size: 13.5px;
-  color: var(--icc-ink-muted);
-  margin: 0;
-}
-
-.icc-boxoffice__price {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--icc-navy);
-  white-space: nowrap;
-}
-
-/* --------------------------------------------------------------------------
-   12. GIFT VOUCHERS & FIND US (Editorial Commerce + Clean Directory)
-   -------------------------------------------------------------------------- */
-.icc-voucher-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: clamp(28px, 5vw, 56px);
-  align-items: start;
-}
-
-.icc-voucher-panel {
-  background: var(--icc-white);
-  color: var(--icc-ink-dark);
-  padding: clamp(24px, 3.5vw, 36px);
-  border: 1px solid var(--icc-line-light);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-}
-
-.icc-amount-row {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  margin: 14px 0 22px;
-}
-
-.icc-amount-btn {
-  padding: 12px 6px;
-  background: var(--icc-cream);
-  border: 1.5px solid var(--icc-line-light);
-  color: var(--icc-ink-dark);
-  font-family: var(--icc-sans);
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.icc-amount-btn:hover {
-  border-color: var(--icc-navy);
-}
-
-.icc-amount-btn.is-selected {
-  background: var(--icc-navy);
-  border-color: var(--icc-navy);
-  color: #fff;
-}
-
-.icc-input-group {
-  margin-bottom: 14px;
-}
-
-.icc-input-group label {
-  display: block;
+  top: 14px;
+  left: 14px;
+  background: var(--icc-yellow);
+  color: #09090b;
   font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--icc-ink-muted);
+  padding: 5px 11px;
+  border-radius: 4px;
+}
+
+.icc-club-row__body {
+  padding: clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.icc-club-row__body h2 {
+  font-family: var(--icc-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  margin: 0 0 10px;
+  color: #fff;
+}
+
+.icc-club-row__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 13.5px;
+  color: var(--icc-yellow);
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--icc-line);
+}
+
+.icc-club-row__facts span {
+  color: #e4e4e7;
+  font-weight: 500;
+}
+
+.icc-club-row__body p {
+  color: #d4d4d8;
+  font-size: 14.5px;
+  margin: 0 0 16px;
+}
+
+.icc-club-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.icc-club-row__email {
+  font-size: 13px;
+  color: var(--icc-muted);
+  margin-left: auto;
+}
+
+.icc-club-row__email a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   10. INNER PAGES: THURS–SAT, UNDERGROUND, TICKETS, VOUCHERS, FIND US
+   -------------------------------------------------------------------------- */
+.icc-rules-bar {
+  background: #141418;
+  border-top: 1px solid var(--icc-line);
+  border-bottom: 1px solid var(--icc-line);
+  padding: 13px 0;
+  font-size: 13px;
+  color: #d4d4d8;
+}
+
+.icc-rules-bar__inner {
+  width: min(1160px, 90%);
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+.icc-rules-bar strong {
+  color: var(--icc-yellow);
+  font-weight: 700;
+}
+
+/* Booking Date Rows (Dark Eventbrite-style schedule list) */
+.icc-date-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.icc-date-row {
+  display: grid;
+  grid-template-columns: 110px 1fr auto auto;
+  align-items: center;
+  gap: 18px;
+  background: var(--icc-surface);
+  border: 1px solid var(--icc-line);
+  border-radius: 6px;
+  padding: 14px 18px;
+  transition: border-color 0.18s ease;
+}
+
+.icc-date-row:hover {
+  border-color: rgba(242, 201, 34, 0.45);
+}
+
+.icc-date-row__cal {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--icc-line);
+  padding-right: 16px;
+}
+
+.icc-date-row__day {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--icc-yellow);
+}
+
+.icc-date-row__date {
+  font-family: var(--icc-display);
+  font-size: 20px;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.icc-date-row__info h4 {
+  margin: 0 0 3px;
+  font-size: 16px;
+  color: #fff;
+}
+
+.icc-date-row__info p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--icc-muted);
+}
+
+.icc-date-row__price {
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.icc-status-pill {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 3px;
+  margin-left: 8px;
+  background: rgba(242, 201, 34, 0.14);
+  color: var(--icc-yellow);
+}
+
+.icc-status-pill--sold {
+  background: rgba(181, 29, 36, 0.28);
+  color: #fca5a5;
+}
+
+/* MC Feature & Quote Grid */
+.icc-quote-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.icc-quote-card {
+  background: var(--icc-surface);
+  border: 1px solid var(--icc-line);
+  border-left: 2px solid var(--icc-yellow);
+  border-radius: 4px;
+  padding: 14px 16px;
+}
+
+.icc-quote-card p {
+  font-size: 13.5px;
+  color: #e4e4e7;
+  margin: 0 0 6px;
+  font-style: italic;
+}
+
+.icc-quote-card cite {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--icc-yellow);
+}
+
+/* Club Quick-Link Crest Grid (for Tickets Hub) */
+.icc-crest-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.icc-crest-card {
+  background: var(--icc-surface);
+  border: 1px solid var(--icc-line);
+  border-radius: 8px;
+  padding: 18px 14px;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.icc-crest-card:hover {
+  border-color: var(--icc-yellow);
+  transform: translateY(-2px);
+}
+
+.icc-crest-card img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.icc-crest-card strong {
+  font-size: 13.5px;
+  line-height: 1.25;
+}
+
+.icc-crest-card span {
+  font-size: 12px;
+  color: var(--icc-yellow);
+  font-weight: 700;
+}
+
+/* Gift Voucher Interactive Product Box */
+.icc-voucher-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+
+.icc-voucher-card {
+  background: var(--icc-surface);
+  border: 1px solid var(--icc-line);
+  border-radius: 8px;
+  padding: clamp(22px, 3vw, 32px);
+}
+
+.icc-amount-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 20px;
+}
+
+.icc-amount-btn {
+  padding: 11px 6px;
+  background: #09090b;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 5px;
+  color: #fff;
+  font-family: var(--icc-sans);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.icc-amount-btn:hover {
+  border-color: var(--icc-yellow);
+}
+
+.icc-amount-btn.is-selected {
+  background: var(--icc-yellow);
+  border-color: var(--icc-yellow);
+  color: #09090b;
+}
+
+.icc-field {
+  margin-bottom: 14px;
+}
+
+.icc-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--icc-muted);
   margin-bottom: 6px;
 }
 
-.icc-input-group input,
-.icc-input-group textarea {
+.icc-field input,
+.icc-field textarea {
   width: 100%;
-  padding: 11px 13px;
-  border: 1.5px solid #d4d4d8;
-  background: #fff;
-  color: var(--icc-ink-dark);
+  background: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 5px;
+  padding: 10px 12px;
+  color: #fff;
   font-family: var(--icc-sans);
   font-size: 14px;
 }
 
-.icc-input-group input:focus,
-.icc-input-group textarea:focus {
+.icc-field input:focus,
+.icc-field textarea:focus {
   outline: none;
-  border-color: var(--icc-navy);
+  border-color: var(--icc-yellow);
 }
 
-/* Map & Directory */
-.icc-map-grid {
+/* Map & Contact Directory */
+.icc-map-split {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 32px;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
   align-items: stretch;
 }
 
-.icc-map-box {
-  min-height: 400px;
-  background: #e5e5e5;
-  border: 1px solid var(--icc-line-light);
+.icc-map-frame {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--icc-line);
+  min-height: 380px;
+  background: #141418;
 }
 
-.icc-map-box iframe {
+.icc-map-frame iframe {
   width: 100%;
   height: 100%;
-  min-height: 400px;
+  min-height: 380px;
   border: 0;
   display: block;
 }
 
-/* Clean Typographic FAQ (Comedy Carnival style — open readable Q&A) */
-.icc-faq-block h3 {
-  font-family: var(--icc-serif);
-  font-size: 20px;
-  margin: 22px 0 6px;
+.icc-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.icc-contact-card {
+  background: var(--icc-surface);
+  border: 1px solid var(--icc-line);
+  border-radius: 6px;
+  padding: 18px 20px;
+}
+
+.icc-contact-card h3 {
+  font-size: 16px;
+  margin: 0 0 4px;
   color: #fff;
 }
 
-.icc-faq-block h3:first-child {
-  margin-top: 0;
+.icc-contact-card .icc-contact-days {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--icc-yellow);
+  margin-bottom: 10px;
+  display: block;
 }
 
-.icc-faq-block p {
-  font-size: 14.5px;
-  color: #d4d4d8;
-  margin: 0;
+.icc-contact-card a {
+  color: #e4e4e7;
+  font-size: 13.5px;
+  word-break: break-word;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* --------------------------------------------------------------------------
-   13. COMEDY CARNIVAL STYLE FOOTER
-   -------------------------------------------------------------------------- */
-.icc-footer {
-  background: #070709;
-  color: var(--icc-light-muted);
-  border-top: 1px solid var(--icc-line-dark);
+.icc-contact-card a:hover {
+  color: var(--icc-yellow);
 }
 
-.icc-footer__top {
-  border-bottom: 1px solid var(--icc-line-dark);
-  padding: 24px 0;
-}
-
-.icc-footer__top-inner {
+/* FAQ Accordion */
+.icc-faq-list {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  border-top: 1px solid var(--icc-line);
+}
+
+.icc-faq-item {
+  border-bottom: 1px solid var(--icc-line);
+}
+
+.icc-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 0;
+  font-weight: 700;
+  font-size: 15.5px;
+  color: #fff;
+  display: flex;
   justify-content: space-between;
-  gap: 18px;
-}
-
-.icc-footer__brand {
-  display: flex;
   align-items: center;
   gap: 16px;
 }
 
-.icc-footer__brand img {
-  width: 48px;
-  height: 48px;
+.icc-faq-item summary::-webkit-details-marker {
+  display: none;
 }
 
-.icc-footer__brand p {
-  margin: 0;
-  padding-left: 16px;
-  border-left: 1px solid var(--icc-line-dark);
-  font-size: 13.5px;
+.icc-faq-item summary::after {
+  content: "+";
+  color: var(--icc-yellow);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.icc-faq-item[open] summary::after {
+  content: "−";
+}
+
+.icc-faq-item p {
+  margin: 0 0 16px;
   color: #d4d4d8;
+  font-size: 14.5px;
+  max-width: 72ch;
 }
 
-.icc-socials {
-  display: flex;
-  gap: 10px;
-}
-
-.icc-footer__main {
-  padding: 36px 0 32px;
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 28px;
+/* --------------------------------------------------------------------------
+   11. CLEAN FOOTER
+   -------------------------------------------------------------------------- */
+.icc-footer {
+  background: #050507;
+  border-top: 1px solid var(--icc-line);
+  padding: 40px 0 28px;
   font-size: 13.5px;
+  color: var(--icc-muted);
 }
 
-.icc-footer__venue h4 {
-  font-family: var(--icc-sans);
-  font-size: 13px;
-  font-weight: 800;
+.icc-footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--icc-line);
+}
+
+.icc-footer h4 {
+  font-family: var(--icc-display);
+  font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--icc-yellow);
-  margin: 0 0 6px;
+  color: #fff;
+  margin: 0 0 10px;
 }
 
-.icc-footer__col h4 {
-  font-family: var(--icc-sans);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #e05a2b;
-  margin: 0 0 12px;
-}
-
-.icc-footer__col ul {
+.icc-footer ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
-.icc-footer__col a,
-.icc-footer__col button {
-  background: none;
-  border: none;
-  padding: 0;
-  color: #d4d4d8;
-  font-family: var(--icc-sans);
-  font-size: 13.5px;
+.icc-footer a {
+  color: var(--icc-muted);
   text-decoration: none;
-  cursor: pointer;
-  text-align: left;
 }
 
-.icc-footer__col a:hover,
-.icc-footer__col button:hover {
+.icc-footer a:hover {
   color: var(--icc-yellow);
 }
 
 .icc-footer__bottom {
-  border-top: 1px solid var(--icc-line-dark);
-  padding: 16px 0;
-  font-size: 12px;
+  padding-top: 18px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px;
+  font-size: 12px;
 }
 
 /* --------------------------------------------------------------------------
-   14. RESPONSIVE TRANSITIONS (Desktop -> Tablet 960px -> Mobile 720px)
+   11. RESPONSIVE TRANSITIONS (Desktop -> Tablet 960px -> Mobile 720px)
    -------------------------------------------------------------------------- */
 @media (max-width: 960px) {
   .icc-nav__links,
-  .icc-nav__ticket-btn {
+  .icc-nav__cta {
     display: none;
   }
   .icc-burger {
     display: inline-flex;
   }
   .icc-posters-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .icc-print-split,
-  .icc-print-split--flip,
-  .icc-voucher-grid,
-  .icc-map-grid {
+  .icc-split,
+  .icc-split--reverse {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 24px;
   }
-  .icc-tilted-photo {
-    max-width: 440px;
-    margin-inline: auto;
+  .icc-voucher-strip__inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
-  .icc-programme-card {
+  .icc-voucher-strip__img {
+    max-width: 340px;
+  }
+  .icc-club-row {
     grid-template-columns: 1fr;
   }
-  .icc-programme-card__media {
+  .icc-club-row__media {
     min-height: 220px;
     aspect-ratio: 16 / 9;
   }
-  .icc-footer__main {
+  .icc-footer__grid {
     grid-template-columns: 1fr 1fr;
+  }
+  .icc-crest-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .icc-voucher-layout,
+  .icc-map-split {
+    grid-template-columns: 1fr;
+  }
+  .icc-contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 720px) {
-  .icc-hero {
-    height: 88vh;
-    min-height: 520px;
-  }
-  .icc-hero__cta-bar .icc-btn-offset,
-  .icc-hero__cta-bar .icc-btn-line-light {
-    width: 100%;
-  }
-  .icc-ticket-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .icc-ticket-card__meta {
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .icc-ticket-card__meta span:nth-child(2) {
-    border-right: none;
-  }
-  .icc-boxoffice__row {
+  .icc-date-row {
     grid-template-columns: 1fr;
     gap: 10px;
-    padding: 16px;
   }
-  .icc-boxoffice__date {
+  .icc-date-row__cal {
     border-right: none;
-    border-bottom: 1px solid var(--icc-line-light);
+    border-bottom: 1px solid var(--icc-line);
     padding-right: 0;
     padding-bottom: 8px;
-    display: flex;
+    flex-direction: row;
     align-items: baseline;
     gap: 10px;
   }
-  .icc-programme-card__email {
+  .icc-date-row__price {
+    text-align: left;
+  }
+  .icc-quote-grid,
+  .icc-contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .icc-crest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .icc-amount-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .icc-hero {
+    height: 86vh;
+    min-height: 520px;
+  }
+  .icc-hero__content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 28px;
+  }
+  .icc-hero__btn,
+  .icc-hero__btn-ghost {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+  .icc-hero__btn-ghost {
+    margin-top: 8px;
+  }
+  .icc-hero__right {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .icc-rating-box {
+    text-align: left;
+    padding: 9px 12px;
+  }
+  .icc-soho-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .icc-photo-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .icc-photo-strip__cell:first-child {
+    grid-column: span 2;
+  }
+  .icc-club-row__email {
     margin-left: 0;
     width: 100%;
+    padding-top: 6px;
   }
-  .icc-amount-row {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .icc-footer__brand p {
-    border-left: none;
-    padding-left: 0;
-  }
-  .icc-footer__main {
+  .icc-footer__grid {
     grid-template-columns: 1fr;
   }
 }
